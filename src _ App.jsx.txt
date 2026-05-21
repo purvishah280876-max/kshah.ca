@@ -1,0 +1,37 @@
+﻿import { Toaster } from "@/components/ui/toaster"
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClientInstance } from '@/lib/query-client'
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import PageNotFound from './lib/PageNotFound';
+import { AuthProvider } from '@/lib/AuthContext';
+import Portfolio from './pages/Portfolio';
+import MyntraProject from './pages/MyntraProject';
+import EducationProject from './pages/EducationProject';
+import GamingProject from './pages/GamingProject';
+import AboutPage from './pages/AboutPage';
+import SustainabilityProject from './pages/SustainabilityProject';
+
+
+function App() {
+  return (
+    <AuthProvider>
+      <QueryClientProvider client={queryClientInstance}>
+        <Router>
+          <Routes>
+            <Route path="/" element={<Portfolio />} />
+            <Route path="/project/myntra" element={<MyntraProject />} />
+            <Route path="/project/education" element={<EducationProject />} />
+            <Route path="/project/gaming" element={<GamingProject />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/project/sustainability" element={<SustainabilityProject />} />
+            <Route path="*" element={<PageNotFound />} />
+          </Routes>
+        </Router>
+        <Toaster />
+      </QueryClientProvider>
+    </AuthProvider>
+  );
+}
+
+
+export default App;

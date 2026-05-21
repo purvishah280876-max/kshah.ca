@@ -1,0 +1,2524 @@
+﻿src/components/portfolio/About.jsx 
+import React from 'react';
+import { Brain, Layers, Users, TrendingUp, MapPin, Mountain, BookOpen } from 'lucide-react';
+
+
+const BRINGS = [
+  {
+    icon: Brain,
+    title: 'Behavioral Insight',
+    body: 'Uncovering patterns, unmet needs, and decision drivers that sit beneath the surface of what customers say and do.',
+  },
+  {
+    icon: Layers,
+    title: 'Structured Synthesis',
+    body: 'Turning scattered signals into coherent narratives — making complexity legible and evidence actionable.',
+  },
+  {
+    icon: Users,
+    title: 'Cross-functional Collaboration',
+    body: 'Working fluidly across product, design, and business to ensure research lands as a shared input, not a handoff.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Research with Business Relevance',
+    body: 'Framing every study around decisions that matter — connecting customer experience to outcomes the business cares about.',
+  },
+];
+
+
+const JOURNEY = [
+  { period: 'Sept 2024 – Feb 2025', role: 'UX Researcher', org: 'Vosyn AI', skills: ['Competitor analysis', 'Landing page design', 'A/B Testing', 'Usability testing'] },
+  { period: 'Jan 2024 – Dec 2024', role: 'Research Analyst Program', org: 'Humber College, Toronto', skills: ['SQL', 'Power BI', 'Excel', 'SPSS', 'Data analysis', 'Storytelling', 'Quantitative analysis', 'Survey design'], note: "Dean's List" },
+  { period: 'June 2023 – Feb 2024', role: 'UX Researcher', org: 'Wabala Studio, Toronto', skills: ['UX audits', 'Competitor analysis', 'Usability testing', 'User retention strategy', 'Product development'] },
+  { period: 'Sept 2022 – Aug 2023', role: 'Interactive Media Management', org: 'George Brown College', skills: ['Web design', '3D modelling', 'System design', 'Media production'], note: "Dean's List" },
+  { period: 'Aug 2021 – Aug 2022', role: 'Senior Experience Designer', org: 'Cognizant', skills: ['Scalable design system', 'Wireframing', 'Hi-fi prototyping', 'Web portal design'] },
+  { period: 'Nov 2020 – April 2021', role: 'UX Researcher', org: 'User Connect Consultancy', skills: ['Competitor analysis', 'Diary studies', 'A/B testing', 'Persona study', 'Usability testing', 'Data analysis', 'Report writing'] },
+  { period: 'Feb 2019 – May 2019', role: 'Content Design Intern', org: 'Annapurna College of Film and Media', skills: ['Social media creatives', 'Presentation design'] },
+  { period: 'July 2017 – June 2021', role: 'Experience Design — BDes', org: 'Symbiosis Institute of Design', skills: ['Design 101', 'Principles and processes', 'Human-centered design'], note: 'Best project in new-age gaming industry' },
+];
+
+
+const OUTSIDE = [
+  'Travel like a local',
+  'Hiking & trekking',
+  'Reading',
+  'Board games',
+  'Music',
+  'Baking',
+  'Dogs',
+  'Houseplants',
+];
+
+
+export default function About() {
+  return (
+    <section id="about" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+
+
+        {/* Section kicker + heading */}
+        <div className="mb-14 max-w-2xl">
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-5">
+            <span className="h-px w-8 bg-accent inline-block" />
+            About
+          </div>
+          <h2 className="font-serif text-3xl md:text-[44px] leading-[1.06] tracking-tight">
+            A researcher shaped by curiosity and clarity.
+          </h2>
+        </div>
+
+
+        {/* Main content grid */}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+
+
+          {/* Left — portrait + outside work */}
+          <div className="lg:col-span-4 flex flex-col gap-8">
+
+
+            {/* Portrait */}
+            <div className="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-border">
+              <img
+                src="https://media.base44.com/images/public/69e1dcaf901a409e0d032204/e99f974f5_WhatsAppImage2026-05-12at92306PM.jpg"
+                alt="Khyati Shah"
+                className="w-full h-full object-cover object-center"
+              />
+              <span className="absolute top-4 left-4 h-px w-8 bg-accent" />
+              <span className="absolute top-4 left-4 w-px h-8 bg-accent" />
+              <span className="absolute bottom-4 right-4 h-px w-8 bg-accent" />
+              <span className="absolute bottom-4 right-4 w-px h-8 bg-accent" />
+            </div>
+
+
+            {/* Outside of work */}
+            <div className="border border-border rounded-lg bg-card p-6">
+              <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">
+                Outside of work
+              </div>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {OUTSIDE.map(tag => (
+                  <span
+                    key={tag}
+                    className="text-xs px-3 py-1.5 rounded-full border border-border bg-secondary text-muted-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                When I'm not diving into research, you'll find me chasing adventures under open skies — hiking trails,
+                breathing in mountain air, or basking in a sunset. Travel is an obsession I indulge with passion;
+                my suitcase is always packed in spirit. Books keep me company in the quiet moments, fueling my curiosity and wanderlust.
+              </p>
+              <div className="flex gap-2 mt-3">
+                <Mountain className="h-3.5 w-3.5 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
+                <p className="text-xs text-muted-foreground italic leading-relaxed">
+                  "I have at least three itineraries ready, waiting for that next big journey!"
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+          {/* Right — bio + journey + what I bring */}
+          <div className="lg:col-span-8">
+
+
+            {/* Bio paragraphs */}
+            <div className="space-y-5 text-base md:text-[17px] text-muted-foreground leading-relaxed max-w-prose mb-12">
+              <p className="text-foreground font-light text-lg md:text-xl leading-relaxed">
+                Hi, I'm a curious and passionate experience researcher based in Toronto, fueled by a love for
+                uncovering patterns and solving meaningful problems. For me, the magic lies in those "aha!" moments —
+                when data clicks into place, when a user's behavior suddenly reveals a hidden insight, or when a tiny
+                observation transforms into a game-changing solution.
+              </p>
+              <p>
+                Whether I'm analyzing data, brainstorming with a team, or watching a participant do something
+                unexpected during a test session, I'm in my element when I'm solving puzzles and connecting dots.
+                I'm most energized when I'm uncovering patterns, making sense of complexity, and helping teams
+                see what customers need before the business does.
+              </p>
+              <p>
+                I bring both empathy and structure to the research process — balancing human understanding with
+                analytical clarity, and always looking for the connection between customer experience and business impact.
+                I do my best work in cross-functional environments where research is treated as a strategic input
+                rather than a final checkpoint.
+              </p>
+            </div>
+
+
+            {/* Journey / Career Timeline */}
+            <div className="mb-12">
+              <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-5">
+                My journey so far
+              </div>
+              <div className="space-y-0">
+                {JOURNEY.map((j, i) => (
+                  <div key={i} className="flex gap-4 relative">
+                    {/* Timeline line */}
+                    <div className="flex flex-col items-center">
+                      <div className="h-2.5 w-2.5 rounded-full bg-accent shrink-0 mt-1.5 ring-2 ring-background" />
+                      {i < JOURNEY.length - 1 && <div className="w-px flex-1 bg-border mt-1" />}
+                    </div>
+                    <div className={`pb-6 ${i === JOURNEY.length - 1 ? 'pb-0' : ''}`}>
+                      <div className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground mb-0.5">{j.period}</div>
+                      <div className="font-serif text-sm mb-0.5">{j.role}</div>
+                      <div className="text-xs text-accent mb-2">{j.org}</div>
+                      {j.note && (
+                        <div className="text-[10px] text-amber-600 bg-amber-50 border border-amber-100 rounded px-2 py-0.5 inline-block mb-2">{j.note}</div>
+                      )}
+                      <div className="flex flex-wrap gap-1.5">
+                        {j.skills.map(s => (
+                          <span key={s} className="text-[10px] px-2 py-0.5 border border-border rounded-full text-muted-foreground bg-secondary/50">{s}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+
+            {/* What I bring */}
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-5">
+                What I bring
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {BRINGS.map((c, i) => (
+                  <div
+                    key={i}
+                    className="p-6 border border-border rounded-lg bg-card hover:border-foreground/25 transition-colors"
+                  >
+                    <c.icon className="h-5 w-5 text-accent mb-4" strokeWidth={1.5} />
+                    <div className="font-serif text-lg mb-2">{c.title}</div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{c.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/Contact.jsx 
+import React from 'react';
+import { Mail, Linkedin, Download, Phone, MessageCircle } from 'lucide-react';
+
+
+export default function Contact() {
+  return (
+    <section id="contact" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-5">
+              <span className="h-px w-8 bg-accent inline-block" />
+              Contact
+            </div>
+            <h2 className="font-serif text-3xl md:text-[44px] leading-[1.06] tracking-tight mb-6">
+              Open to the right opportunity.
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              I am available for senior UX research roles, embedded research partnerships,
+              and advisory engagements in retail, e-commerce, and digital product contexts.
+            </p>
+          </div>
+
+
+          <div className="lg:col-span-7">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <a
+                href="mailto:kshah8599@gmail.com"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Mail className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">Email</div>
+                  <div className="text-sm font-medium">kshah8599@gmail.com</div>
+                </div>
+              </a>
+
+
+              <a
+                href="https://www.linkedin.com/in/khyati-shah-research-analyst/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Linkedin className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">LinkedIn</div>
+                  <div className="text-sm font-medium">khyati-shah-research-analyst</div>
+                </div>
+              </a>
+
+
+              <a
+                href="tel:+16478695346"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Phone className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">Phone</div>
+                  <div className="text-sm font-medium">+1 (647) 869-5346</div>
+                </div>
+              </a>
+
+
+              <a
+                href="https://wa.me/16478695346"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <MessageCircle className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">WhatsApp</div>
+                  <div className="text-sm font-medium">+1 (647) 869-5346</div>
+                </div>
+              </a>
+
+
+              <a
+                href="https://media.base44.com/files/public/69e1dcaf901a409e0d032204/278303401_KhyatiShah_Researchanalyst.docx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Download className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">Resume</div>
+                  <div className="text-sm font-medium">Download PDF</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/EducationCaseStudy.jsx 
+import React, { useState } from 'react';
+import { Brain, BookOpen, Users, Lightbulb, ShieldCheck, ChevronDown, ChevronUp, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar } from 'recharts';
+
+
+// ── Data ──────────────────────────────────────────────────────────────────────
+
+
+const TOOLS_DATA = [
+  { name: 'ChatGPT', value: 49 },
+  { name: 'Others', value: 15 },
+  { name: 'DeepL', value: 12 },
+  { name: 'Dall-E', value: 4 },
+  { name: 'MidJourney', value: 3 },
+  { name: 'BingAI', value: 2 },
+];
+
+
+const FACULTY_DATA = [
+  { name: 'Engineering', value: 75 },
+  { name: 'Arts', value: 73 },
+  { name: 'Maths & Sci', value: 72 },
+  { name: 'Health', value: 61 },
+  { name: 'Humanities', value: 53 },
+  { name: 'Social Sci', value: 51 },
+  { name: 'Agriculture', value: 48 },
+];
+
+
+const OBJECTIVES = [
+  { icon: BookOpen, title: 'Evaluate Learning Impact', sub: 'Student performance & experience' },
+  { icon: Brain, title: 'Analyze Cognitive Effects', sub: 'Critical thinking & development' },
+  { icon: Users, title: 'Pedagogical Approaches', sub: 'How educators can integrate AI' },
+  { icon: Lightbulb, title: 'Challenges & Opportunities', sub: 'Benefits vs barriers of GenAI' },
+  { icon: ShieldCheck, title: 'Integration Strategies', sub: 'Policy & practice recommendations' },
+];
+
+
+const STAKEHOLDERS = [
+  { role: 'Students', color: 'bg-blue-100 text-blue-700', note: 'Personalized support, but risk of dependency, cognitive effects & ethics require careful integration.' },
+  { role: 'Teachers', color: 'bg-violet-100 text-violet-700', note: 'AI streamlines admin tasks; 78% feel unequipped. Teaching gaps will shape future GenAI development.' },
+  { role: 'Policy Makers', color: 'bg-amber-100 text-amber-700', note: 'UNESCO ethical framework needed. Education policy across regions influences GenAI adoption rates.' },
+  { role: 'Tech Firms', color: 'bg-emerald-100 text-emerald-700', note: 'Carnegie Learning, Udacity shape education with customizable AI software for institutes.' },
+];
+
+
+const MERITS = ['Increased speed & productivity', 'Personalized feedback', 'In-depth learning support', 'Better content & email etiquette', 'Efficient use of brainpower'];
+const RISKS = [
+  { cat: 'Academic', items: ['Lower CGPA'] },
+  { cat: 'Cognitive', items: ['Risk of cognitive atrophy', 'Impedes soft skills', 'Perpetuates existing biases'] },
+  { cat: 'Social/Emotional', items: ['Impaired critical thinking', 'Risk to emotional intelligence'] },
+];
+
+
+const COMPARE = [
+  { dim: 'AI Stage', china: 'Advanced — high investment & integration', romania: 'Emerging — foundational early-stage projects' },
+  { dim: 'Investment', china: 'Dramatic rise 2012–2019 in education sector', romania: 'Limited — high cost is a barrier to adoption' },
+  { dim: 'Policy', china: '184 schools with AI curriculum (Ministry of Education)', romania: 'National AI policy established 2024–2027' },
+  { dim: 'Goal', china: 'Global AI hub by 2030', romania: 'EU-funded small-scale initiatives; early stage' },
+];
+
+
+const RECS = [
+  { n: '01', t: 'Establish Clear Guidelines', d: 'Age-appropriate AI use policies (UNESCO: 13+) across diverse educational contexts to ensure equitable use.' },
+  { n: '02', t: 'Critical Thinking First', d: 'Develop skills to effectively evaluate and challenge AI-generated information — protecting decision quality.' },
+  { n: '03', t: 'AI-Enhanced Curriculum', d: 'Interdisciplinary integration of AI across subjects prepares students for complex real-world challenges.' },
+  { n: '04', t: 'Equitable AI Access', d: 'Address disparities in school resources and technology access to ensure fair benefits from AI in education.' },
+  { n: '05', t: 'Educator AI Training', d: 'Equip teachers with skills to integrate AI tools effectively — ensuring educational quality and integrity.' },
+];
+
+
+const PESTEL = [
+  { l: 'P', label: 'Political', color: 'bg-blue-50 border-blue-100 text-blue-700', points: ['UNESCO: sector largely unprepared for ethical AI integration', 'Need for clear guidelines on plagiarism, transparency, human oversight'] },
+  { l: 'E', label: 'Economic', color: 'bg-green-50 border-green-100 text-green-700', points: ['Big tech monopoly on advanced AI raises transparency concerns', 'Implementation costs risk widening educational access gaps'] },
+  { l: 'S', label: 'Social', color: 'bg-purple-50 border-purple-100 text-purple-700', points: ['Risk of teacher role displacement; changes teaching patterns', 'Social isolation from technology overuse; impacts human interactions'] },
+  { l: 'T', label: 'Technical', color: 'bg-amber-50 border-amber-100 text-amber-700', points: ['Accuracy & bias concerns with AI-generated content', 'Automates grading, personalizes materials and real-time feedback'] },
+  { l: 'E', label: 'Environmental', color: 'bg-emerald-50 border-emerald-100 text-emerald-700', points: ['High AI energy consumption and large carbon footprint', 'Need for eco-friendly AI technologies to balance efficiency'] },
+  { l: 'L', label: 'Legal', color: 'bg-rose-50 border-rose-100 text-rose-700', points: ['IP, copyright, and privacy regulation complexity', 'Data protection compliance and security requirements'] },
+];
+
+
+const USE_CASES = ['Research', 'Clarification', 'Ideation', 'Visualization', 'Translation', 'Solutioning'];
+const MOTIVATIONS = ['Heavy workload and deadline pressure', 'Personalized responses', 'Available 24/7', 'Anonymous and autonomous', 'In-depth learning support'];
+
+
+const ACCENT_COLOR = '#b45309';
+const CHART2_COLOR = '#3d3028';
+
+
+function MiniBarChart({ data, color = ACCENT_COLOR }) {
+  return (
+    <ResponsiveContainer width="100%" height={200}>
+      <BarChart data={data} layout="vertical" margin={{ left: 8, right: 24, top: 0, bottom: 0 }}>
+        <CartesianGrid horizontal={false} stroke="#e5e0d8" strokeDasharray="3 3" />
+        <XAxis type="number" domain={[0, 100]} tickFormatter={v => `${v}%`} tick={{ fontSize: 10, fill: '#9c8d80' }} />
+        <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#6b5f55' }} width={80} />
+        <Tooltip formatter={v => [`${v}%`]} contentStyle={{ fontSize: 12, border: '1px solid #e5e0d8', borderRadius: 6 }} />
+        <Bar dataKey="value" radius={[0, 3, 3, 0]} fill={color} />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+export default function EducationCaseStudy() {
+  const [pestelOpen, setPestelOpen] = useState(false);
+
+
+  return (
+    <section id="education-case" className="py-20 md:py-28 border-t border-border bg-card/30">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 space-y-14">
+
+
+        {/* ── Header ── */}
+        <div>
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-4">
+            <span className="h-px w-8 bg-accent inline-block" />
+            Case study · Education · Secondary Research
+          </div>
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            <div>
+              <div className="text-xs text-muted-foreground italic mb-3 font-serif">Research Question</div>
+              <h2 className="font-serif text-3xl md:text-[38px] leading-[1.08] tracking-tight mb-3">
+                Impact of Generative AI on Education & Cognitive Abilities
+              </h2>
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-md mb-3">
+                Secondary research examining how GenAI reshapes learning, cognition, and teaching — and what policies ensure responsible, equitable integration across educational contexts.
+              </p>
+              <p className="text-[11px] text-muted-foreground italic border-l-2 border-border pl-3">
+                Note: This analysis is based on data, literature, and sources available prior to September 2024.
+              </p>
+            </div>
+            {/* At-a-glance stats */}
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { v: '5', l: 'Research Objectives' },
+                { v: '5', l: 'Recommendations' },
+              ].map(m => (
+                <div key={m.l} className="border border-border rounded-lg bg-card p-4 text-center">
+                  <div className="font-serif text-3xl mb-1">{m.v}</div>
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground leading-tight">{m.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+
+        {/* ── Research Context ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">01 — Research context</div>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { n: '01', t: 'Ongoing Debate', d: 'The debate on academia embracing AI is complicated by a lack of cohesive, unified studies.' },
+              { n: '02', t: 'Cognitive Uncertainty', d: 'Concerns around AI weakening critical thinking and overall cognitive development.' },
+              { n: '03', t: 'Fragmented Views', d: 'No unified resource covering comprehensive stakeholder perspectives on GenAI in education.' },
+            ].map(c => (
+              <div key={c.n} className="p-5 border border-border rounded-lg bg-card flex gap-3">
+                <div className="font-mono text-xs text-accent shrink-0">{c.n}</div>
+                <div>
+                  <div className="font-serif text-sm mb-1">{c.t}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{c.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+
+        {/* ── Objectives ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">02 — Research objectives</div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {OBJECTIVES.map((o, i) => {
+              const Icon = o.icon;
+              return (
+                <div key={i} className="p-4 border border-border rounded-lg bg-card flex flex-col items-center text-center gap-2">
+                  <div className="h-9 w-9 rounded-full bg-accent/10 flex items-center justify-center">
+                    <Icon className="h-4 w-4 text-accent" strokeWidth={1.5} />
+                  </div>
+                  <div className="text-xs font-medium leading-snug">{o.title}</div>
+                  <div className="text-[11px] text-muted-foreground leading-snug">{o.sub}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+
+        {/* ── Methodology ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">03 — Methodology</div>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">Approach</div>
+              <div className="flex flex-wrap gap-2">
+                {['Secondary Research', 'Literature Review', 'Triangulation of Data', 'Comparative Analysis', 'Actionable Insights'].map(m => (
+                  <span key={m} className="text-xs px-2.5 py-1 border border-border rounded-full text-muted-foreground bg-secondary/50">{m}</span>
+                ))}
+              </div>
+            </div>
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">Sources of data</div>
+              <div className="flex flex-wrap gap-2">
+                {['Journal Articles', 'News Articles', 'TED Talks & YouTube', 'Business Reports', 'Stats Canada'].map(s => (
+                  <span key={s} className="text-xs px-2.5 py-1 border border-border rounded-full text-muted-foreground bg-secondary/50">{s}</span>
+                ))}
+              </div>
+            </div>
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">Types of data</div>
+              <div className="flex flex-wrap gap-2">
+                {['Qualitative Data', 'Quantitative Data', 'Literature Review', 'Research Report'].map(s => (
+                  <span key={s} className="text-xs px-2.5 py-1 border border-border rounded-full text-muted-foreground bg-secondary/50">{s}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        {/* ── PESTEL — collapsible ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">04 — PESTEL analysis</div>
+          <button
+            type="button"
+            onClick={() => setPestelOpen(v => !v)}
+            className="w-full flex items-center justify-between p-4 min-h-[52px] border border-border rounded-lg bg-card hover:border-foreground/25 transition-colors touch-manipulation"
+          >
+            <div className="flex gap-2 flex-wrap">
+              {PESTEL.map(p => (
+                <span key={p.label} className={`text-xs px-3 py-1 rounded-full border font-medium ${p.color}`}>{p.l} — {p.label}</span>
+              ))}
+            </div>
+            {pestelOpen ? <ChevronUp className="h-4 w-4 text-muted-foreground shrink-0 ml-3" /> : <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0 ml-3" />}
+          </button>
+          {pestelOpen && (
+            <div className="mt-3 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {PESTEL.map(p => (
+                <div key={p.label} className={`p-4 border rounded-lg ${p.color}`}>
+                  <div className="font-serif text-sm mb-2">{p.label}</div>
+                  <ul className="space-y-1.5">
+                    {p.points.map((pt, i) => (
+                      <li key={i} className="flex gap-2 text-xs text-muted-foreground leading-snug">
+                        <span className="h-px w-3 bg-current mt-1.5 shrink-0 opacity-40" />{pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+
+        {/* ── Key Findings — charts ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">05 — Key findings</div>
+          <div className="grid md:grid-cols-2 gap-5 mb-5">
+            <div className="p-6 border border-border rounded-lg bg-card">
+              <div className="font-serif text-base mb-1">Top GenAI Tools Used by Students</div>
+              <p className="text-xs text-muted-foreground mb-4">Usage share across surveyed student population</p>
+              <MiniBarChart data={TOOLS_DATA} color={ACCENT_COLOR} />
+            </div>
+            <div className="p-6 border border-border rounded-lg bg-card">
+              <div className="font-serif text-base mb-1">GenAI Usage by Faculty</div>
+              <p className="text-xs text-muted-foreground mb-4">% of students using GenAI within each discipline</p>
+              <MiniBarChart data={FACULTY_DATA} color={CHART2_COLOR} />
+            </div>
+          </div>
+
+
+          {/* Motivations + Use Cases */}
+          <div className="grid md:grid-cols-2 gap-4 mb-5">
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">Motivations to use GenAI</div>
+              <div className="space-y-2">
+                {MOTIVATIONS.map(m => (
+                  <div key={m} className="flex gap-2 text-xs text-muted-foreground items-center">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />{m}
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground italic">GenAI empowers independent learning — 24/7 availability makes it the default tool under pressure.</p>
+            </div>
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">GenAI use cases in education</div>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {USE_CASES.map(u => (
+                  <span key={u} className="text-xs px-2.5 py-1.5 border border-border rounded-full bg-secondary/50 text-muted-foreground">{u}</span>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Students leverage GenAI for text generation, research assistance, idea generation, writing & editing, visual content creation, and language studies. Its multifaceted utility embeds it across all learning types.
+              </p>
+            </div>
+          </div>
+
+
+          {/* Impact split */}
+          <div className="border border-border rounded-lg bg-card overflow-hidden">
+            <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
+              <div className="p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-500" strokeWidth={1.5} />
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-emerald-600 font-medium">Merits of GenAI</span>
+                </div>
+                <div className="space-y-2">
+                  {MERITS.map(m => (
+                    <div key={m} className="flex items-center gap-3 p-2.5 rounded-md bg-emerald-50/60">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                      <span className="text-sm text-muted-foreground">{m}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <AlertTriangle className="h-4 w-4 text-rose-500" strokeWidth={1.5} />
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-rose-600 font-medium">Risks of Over-Reliance</span>
+                </div>
+                <div className="space-y-3">
+                  {RISKS.map(r => (
+                    <div key={r.cat}>
+                      <div className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground mb-1.5">{r.cat}</div>
+                      <div className="space-y-1.5">
+                        {r.items.map(item => (
+                          <div key={item} className="flex items-center gap-3 p-2 rounded-md bg-rose-50/60">
+                            <span className="h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0" />
+                            <span className="text-sm text-muted-foreground">{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="px-6 py-3 bg-secondary/30 border-t border-border flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+              <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Critical gap:</span> 78% of teachers feel unequipped to use GenAI — a major educator-readiness issue that requires immediate policy attention.</p>
+            </div>
+          </div>
+        </div>
+
+
+        {/* ── Stakeholders ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">06 — Stakeholder mapping</div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {STAKEHOLDERS.map(s => (
+              <div key={s.role} className="p-5 border border-border rounded-lg bg-card">
+                <span className={`inline-block text-xs px-2.5 py-1 rounded-full font-medium mb-3 ${s.color}`}>{s.role}</span>
+                <p className="text-xs text-muted-foreground leading-relaxed">{s.note}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground px-1">
+            <span className="font-medium text-foreground">Broader stakeholders:</span> Parents, Employers, Administrators, Educational institutions, Market Research Firms, Global Governments also directly influence and are impacted by GenAI in education.
+          </p>
+        </div>
+
+
+        {/* ── Comparative Analysis ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">07 — Comparative analysis: China vs Romania</div>
+          <div className="border border-border rounded-lg overflow-hidden bg-card">
+            <div className="grid grid-cols-3 bg-secondary/60 border-b border-border text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <div className="p-3">Dimension</div>
+              <div className="p-3 border-l border-border">🇨🇳 China</div>
+              <div className="p-3 border-l border-border">🇷🇴 Romania</div>
+            </div>
+            {COMPARE.map((row, i) => (
+              <div key={i} className={`grid grid-cols-3 text-sm ${i < COMPARE.length - 1 ? 'border-b border-border' : ''}`}>
+                <div className="p-3 text-xs font-medium">{row.dim}</div>
+                <div className="p-3 text-xs text-muted-foreground border-l border-border">{row.china}</div>
+                <div className="p-3 text-xs text-muted-foreground border-l border-border">{row.romania}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+
+        {/* ── Recommendations ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">08 — Recommendations</div>
+          <p className="text-xs text-muted-foreground mb-4 max-w-2xl">
+            Policy and educational frameworks are crucial to harnessing GenAI's benefits while mitigating risks to cognitive and social development, ensuring ethical integration and safeguarding academic integrity.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {RECS.map(r => (
+              <div key={r.n} className="p-4 border border-border rounded-lg bg-card">
+                <div className="font-mono text-xs text-accent mb-2">{r.n}</div>
+                <div className="font-serif text-sm mb-1.5">{r.t}</div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{r.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/EvidenceStrip.jsx 
+import React from 'react';
+
+
+const ITEMS = [
+  { k: 'Methods', v: 'Qual + Quant' },
+  { k: 'Signals analyzed', v: 'Behavioral · Attitudinal · Transactional' },
+  { k: 'Segments studied', v: 'Budget · Mid · Premium' },
+  { k: 'Strategic outputs', v: 'Roadmaps · Positioning · Experiments' },
+];
+
+
+export default function EvidenceStrip() {
+  return (
+    <section className="border-y border-border bg-secondary/40">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 py-6 md:py-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+          {ITEMS.map((it, i) => (
+            <div key={i}>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">{it.k}</div>
+              <div className="text-sm md:text-[15px] text-foreground">{it.v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/Experience.jsx 
+import React from 'react';
+import SectionHeader from './SectionHeader';
+
+
+const DOMAINS = [
+  { t: 'Retail and e-commerce', d: 'Cross-category behavioral research in fashion, beauty, grocery, and lifestyle verticals. Deep familiarity with discovery, conversion, and repurchase dynamics.' },
+  { t: 'Customer behavior and segmentation', d: 'Behavioral and attitudinal segmentation. Identifying what separates high-value customers from occasional visitors — and how platforms can serve both.' },
+  { t: 'Experimentation and measurement', d: 'Designing research to complement A/B experiments. Providing the behavioral context that makes metric movements interpretable.' },
+  { t: 'Product and business alignment', d: 'Connecting insight to decision. Working alongside product, design, and commercial teams to frame questions that research can actually answer.' },
+];
+
+
+export default function Experience() {
+  return (
+    <section className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <SectionHeader kicker="Experience" title="Domain depth and seniority" />
+          </div>
+          <div className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
+            {DOMAINS.map((d, i) => (
+              <div key={i} className="p-6 border border-border rounded-lg bg-card hover:border-foreground/25 transition-colors">
+                <div className="font-mono text-xs text-accent mb-4">{String(i + 1).padStart(2, '0')}</div>
+                <div className="font-serif text-lg mb-3">{d.t}</div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{d.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+src/components/portfolio/FeaturedProjects.jsx 
+import React from 'react';
+import SectionHeader from './SectionHeader';
+import ProjectCard from './ProjectCard';
+
+
+const PROJECTS = [
+  {
+    title: 'Pricing, Discounts & Brand Power on Myntra',
+    domain: 'E-commerce · Fashion',
+    role: 'UX Researcher',
+    duration: '6 weeks',
+    impact: 'Strategic positioning insight',
+    page: '/project/myntra',
+    featured: true,
+  },
+  {
+    title: 'Impact of Generative AI on Education & Cognition',
+    domain: 'Education · GenAI',
+    role: 'UX Researcher',
+    duration: '8 weeks',
+    impact: 'Policy & integration recommendations',
+    page: '/project/education',
+    featured: false,
+  },
+  {
+    title: 'Redesigning MPL to Retain 90M+ Gamers',
+    domain: 'Gaming · Mobile',
+    role: 'UX Researcher',
+    duration: '12 weeks',
+    impact: 'Churn ↓ · Revenue ↑ Millions/month',
+    page: '/project/gaming',
+    featured: false,
+  },
+  {
+    title: 'Sustainable Consumption Behavior Study',
+    domain: 'Sustainability · Consumer',
+    role: 'UX Researcher',
+    duration: '10 weeks',
+    impact: 'Behavior change framework',
+    page: '/project/sustainability',
+    featured: false,
+    comingSoon: false,
+  },
+];
+
+
+export default function FeaturedProjects() {
+  return (
+    <section id="projects" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+        <SectionHeader
+          kicker="Selected work"
+          title="Featured projects"
+          intro="Research studies spanning e-commerce, education, gaming, and sustainability."
+        />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {PROJECTS.map((p, i) => (
+            <ProjectCard key={i} index={i + 1} {...p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/Footer.jsx 
+import React from 'react';
+
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-border py-8">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="font-serif text-sm text-muted-foreground">
+          Khyati Shah — Senior UX Researcher
+        </div>
+        <div className="text-xs text-muted-foreground">
+          Portfolio · {new Date().getFullYear()}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+
+
+
+src/components/portfolio/GamingCaseStudy.jsx 
+import React, { useState, useEffect, useRef } from 'react';
+import { Users, Target, TrendingUp, Gamepad2, DollarSign, Star, Zap, MessageCircle, Wallet, ChevronDown, ChevronUp, CheckCircle2, AlertTriangle, Trophy, ShieldCheck, BookOpen } from 'lucide-react';
+import { RadarChart, PolarGrid, PolarAngleAxis, Radar, Legend, Tooltip, ResponsiveContainer } from 'recharts';
+
+
+function RevealSection({ children, className = '' }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('visible'); obs.disconnect(); } }, { threshold: 0.08 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
+}
+
+
+// ── Data ──────────────────────────────────────────────────────────────────────
+
+
+const PERSONAS = [
+  { icon: DollarSign, title: 'Side Hustler', tier: 'Low–Mid roller', color: 'bg-amber-50 text-amber-700 border-amber-200', desc: 'Uses spare time to earn extra income. Supplement-seeking behavior, plays for utility.' },
+  { icon: Star, title: 'Newbie Gamer', tier: 'Low roller', color: 'bg-blue-50 text-blue-700 border-blue-200', desc: 'Cautious, new to real money gaming. Low spend, high anxiety around trust and risk.' },
+  { icon: TrendingUp, title: 'Mature Gamer', tier: 'High roller', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', desc: 'Disposable income, top revenue contributor. Evaluates benefits against price rationally.' },
+  { icon: Zap, title: 'E-Sport Athlete', tier: 'High roller', color: 'bg-violet-50 text-violet-700 border-violet-200', desc: 'Competitive, leaderboard-driven. Plays to win and stay on top. Wants edge over others.' },
+];
+
+
+const SPEND_TIERS = [
+  { label: 'Low Rollers', amount: '₹150', pct: 55, color: '#d97706' },
+  { label: 'Mid Rollers', amount: '₹500', pct: 30, color: '#b45309' },
+  { label: 'High Rollers', amount: '₹1,000+', pct: 15, color: '#3d3028' },
+];
+
+
+const RADAR_DATA = [
+  { subject: 'Trust', before: 30, after: 78 },
+  { subject: 'Ease of Use', before: 35, after: 82 },
+  { subject: 'Engagement', before: 42, after: 85 },
+  { subject: 'Retention', before: 28, after: 74 },
+  { subject: 'Clarity', before: 25, after: 80 },
+  { subject: 'Motivation', before: 50, after: 88 },
+];
+
+
+const USABILITY_DATA = [
+  { screen: 'Home Layout', satisfied: 20, issues: 1 },
+  { screen: 'Special Events', satisfied: 17, issues: 3 },
+  { screen: 'Games For You', satisfied: 20, issues: 0 },
+  { screen: 'Top Categories', satisfied: 15, issues: 5 },
+  { screen: 'Fantasy Screen', satisfied: 15, issues: 5 },
+  { screen: 'Chat Screen', satisfied: 12, issues: 8 },
+  { screen: 'Wallet Screen', satisfied: 17, issues: 3 },
+];
+
+
+const PAIN_POINTS = [
+  { n: '01', t: 'Steep Learning Curve', d: '60% abandoned within 24–48 hours due to overwhelming complexity — most never returned.' },
+  { n: '02', t: 'Monetary Hook Only', d: '40% downloaded purely for cash incentives — no deeper engagement loop to retain them.' },
+  { n: '03', t: 'Language Barrier', d: 'App language created confusion, eroding trust and causing loss of critical game information.' },
+  { n: '04', t: 'Low Platform Trust', d: 'Gamers did not trust the app enough to deposit money — perceived financial risk too high.' },
+];
+
+
+const EXECUTION_STEPS = [
+  {
+    n: '01–02',
+    t: 'Deep-Dive Interviews & Journey Mapping',
+    d: '48 gamers across Low, Mid, and High Roller tiers. Sessions focused on behavioral pattern analysis, emotional journey mapping, and persona building — uncovering motivations, frustrations, and decision-making patterns that shaped the redesign strategy.',
+    wide: true,
+  },
+  { n: '03', t: 'Concept Validation', d: 'Feature desirability testing with non-MPL gamers across 3 segments' },
+  { n: '04', t: 'Prototype & Usability Testing', d: '20 active MPL users, 60–75 min sessions, 4 exploration tasks' },
+];
+
+
+const IMPACT = [
+  { v: '↑', label: 'User Retention', sub: 'Beyond 2–3 sessions', color: 'text-emerald-600' },
+  { v: '↓', label: '30-Day Churn', sub: 'Significant reduction', color: 'text-rose-500' },
+  { v: '₹M+', label: 'Revenue Impact', sub: 'Per month uplift', color: 'text-amber-600' },
+  { v: '90M+', label: 'Registered Users', sub: 'Platform scale', color: 'text-blue-600' },
+];
+
+
+const TOP_BENEFITS = [
+  { rank: '01', benefit: '2% Extra Winnings', note: '90%+ wanted cap increased or removed; no bonus points — real cash only' },
+  { rank: '02', benefit: 'Free Coupons & Exclusive Deposits', note: 'Preferred Swiggy, Zomato, Amazon, Flipkart coupons + real cashbacks' },
+  { rank: '03', benefit: 'Daily Tournament Ticket', note: 'Drives daily app return; saves entry fee and motivates more play' },
+  { rank: '04', benefit: 'Early Access to New Games', note: 'Gives competitive edge — practice before others; feels premium' },
+  { rank: '05', benefit: 'VIP Customer Support', note: 'Critical for money disputes; High Rollers demand instant resolution' },
+];
+
+
+const OTHER_DESIRED = [
+  'Refunds for technical issues', 'Higher utilization of bonus points', 'Reduced MPL commission',
+  'Chat/voice with other gamers', 'Free first bet', 'Less wait time finding competitors',
+  'More cashbacks', 'Credit facility mid-game', 'MPL verified accounts', 'Easier game discovery',
+];
+
+
+const ACCENT = '#b45309';
+const ACCENT2 = '#3d3028';
+
+
+export default function GamingCaseStudy() {
+  const [radarOpen, setRadarOpen] = useState(false);
+  const [benefitsOpen, setBenefitsOpen] = useState(false);
+
+
+  return (
+    <section id="gaming-case" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 space-y-14">
+
+
+        {/* ── Header ── */}
+        <div>
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-4">
+            <span className="h-px w-8 bg-accent inline-block" />
+            Case study · Gaming · UX Research
+          </div>
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-green-50 text-green-700 border border-green-200 mb-4">
+                <Gamepad2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                MPL — Mobile Premier League · Nov–Dec 2020
+              </div>
+              <h2 className="font-serif text-3xl md:text-[38px] leading-[1.08] tracking-tight mb-3">
+                Redesigning MPL to Retain 90M+ Gamers
+              </h2>
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-md mb-5">
+                A wildly successful skill-gaming platform that hit a plateau. Users dropped off after just 2–3 sessions despite strong onboarding. Research-led redesign turned churn into long-term retention.
+              </p>
+
+
+              {/* Credentials + Blackbook */}
+              <div className="border border-border rounded-lg bg-card p-5 space-y-4">
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">Academic Recognition</div>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="text-xs px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-medium">🏆 Best Project — New-Age Gaming Industry</span>
+                    <span className="text-xs px-2.5 py-1 rounded-full bg-secondary border border-border text-muted-foreground">Symbiosis Institute of Design · B.Des 2021</span>
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">Supervised by</div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    {[
+                      { name: 'Prof. Tanmoy Goswami', org: 'SID — Internal Guide' },
+                      { name: 'Dr. Pranita Ranade', org: 'SID — Co-Guide' },
+                      { name: 'Ms. Shipra Bhutada', org: 'User Connect Consultancy' },
+                    ].map(g => (
+                      <div key={g.name} className="text-xs">
+                        <span className="font-medium text-foreground">{g.name}</span>
+                        <span className="text-muted-foreground"> · {g.org}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <a
+                  href="https://media.base44.com/files/public/69e1dcaf901a409e0d032204/92d6a36d2_Blackbook_compressed.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs px-4 py-2.5 border border-border rounded-md bg-secondary hover:border-foreground/30 transition-colors"
+                >
+                  <BookOpen className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
+                  Download Full Blackbook — 88 Pages (PDF)
+                </a>
+              </div>
+            </div>
+            {/* Impact stats */}
+            <div className="grid grid-cols-2 gap-3">
+              {IMPACT.map(m => (
+                <div key={m.label} className="border border-border rounded-lg bg-card p-4 text-center">
+                  <div className={`font-serif text-3xl mb-1 ${m.color}`}>{m.v}</div>
+                  <div className="text-xs font-medium leading-snug">{m.label}</div>
+                  <div className="text-[10px] text-muted-foreground mt-0.5">{m.sub}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+
+        {/* ── What is MPL + Challenge + Goal ── */}
+        <RevealSection>
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="p-6 border border-border rounded-lg bg-card">
+            <div className="flex items-center gap-2 mb-3">
+              <Gamepad2 className="h-4 w-4 text-blue-500" strokeWidth={1.5} />
+              <span className="text-[10px] uppercase tracking-[0.2em] text-blue-600 font-medium">What is MPL?</span>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              A leading skill-gaming platform with over <strong className="text-foreground">90 million registered users</strong> that allows participation in free and paid gaming competitions across games, fantasy, and poker.
+            </p>
+          </div>
+          <div className="p-6 border border-border rounded-lg bg-card">
+            <div className="flex items-center gap-2 mb-3">
+              <AlertTriangle className="h-4 w-4 text-rose-500" strokeWidth={1.5} />
+              <span className="text-[10px] uppercase tracking-[0.2em] text-rose-600 font-medium">The Challenge</span>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Strong top-of-funnel traction, but users weren't staying. Drop-offs after just 2–3 sessions led to a high 30-day churn rate — even with the best game offerings available.
+            </p>
+          </div>
+          <div className="p-6 border border-border rounded-lg bg-card">
+            <div className="flex items-center gap-2 mb-3">
+              <Target className="h-4 w-4 text-emerald-500" strokeWidth={1.5} />
+              <span className="text-[10px] uppercase tracking-[0.2em] text-emerald-600 font-medium">The Goal</span>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Reimagine MPL's interface to be less overwhelming, more intuitive, and trustworthy from day one — guiding users throughout their journey to drive long-term engagement.
+            </p>
+          </div>
+        </div>
+        </RevealSection>
+
+
+        {/* ── Research Execution ── */}
+        <RevealSection>
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">01 — Research execution</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {EXECUTION_STEPS.map(s => (
+              <div key={s.n} className={`p-4 border border-border rounded-lg bg-card ${s.wide ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
+                <div className="font-mono text-xs text-accent mb-2">{s.n}</div>
+                <div className="font-serif text-sm mb-1.5">{s.t}</div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{s.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        </RevealSection>
+
+
+        {/* ── Sample & Audience ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">02 — Sample & audience profile</div>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="font-serif text-4xl text-accent mb-1">83</div>
+              <div className="text-xs font-medium mb-3">Total gamers across 3 segments & 3 gaming categories</div>
+              <div className="space-y-2">
+                {[
+                  ['Age', '18–45 years old'],
+                  ['Gender', 'Predominantly male'],
+                  ['Location', 'Tier II & III cities across India'],
+                  ['Profile', 'Early jobbers seeking supplemental income'],
+                  ['Segments', 'Low (19), Mid (18), High Rollers (11) + Focus Groups'],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex gap-2 text-xs text-muted-foreground">
+                    <span className="font-medium text-foreground w-20 shrink-0">{k}</span>
+                    <span>{v}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">By spend tier</div>
+              <div className="space-y-3">
+                {SPEND_TIERS.map(t => (
+                  <div key={t.label}>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span className="text-muted-foreground">{t.label} <span className="text-foreground font-medium">{t.amount}</span></span>
+                      <span className="font-medium">{t.pct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-secondary overflow-hidden">
+                      <div className="h-full rounded-full" style={{ width: `${t.pct}%`, backgroundColor: t.color }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 pt-3 border-t border-border">
+                <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2">Method split</div>
+                <div className="space-y-1.5">
+                  <div className="text-xs text-muted-foreground"><span className="text-foreground font-medium">In-depth Interviews</span> — Persona study, active MPL users</div>
+                  <div className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Focus Groups</span> — Concept validation, non-MPL gamers</div>
+                  <div className="text-xs text-muted-foreground"><span className="text-foreground font-medium">User-Value Ranking</span> — Benefit desirability scoring</div>
+                </div>
+              </div>
+            </div>
+            <div className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">Key behavioral patterns (all segments)</div>
+              <div className="space-y-2.5">
+                {[
+                  'Users need to save time & reduce cognitive load — dictates feature choices',
+                  'Confidence increases with fluid information architecture',
+                  'Users don\'t read instructions — clarity is non-negotiable',
+                  'Current mental models gate adoption of new features',
+                ].map((b, i) => (
+                  <div key={i} className="flex gap-2 text-xs text-muted-foreground leading-snug">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0 mt-1" />
+                    {b}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        {/* ── Personas ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">03 — Gaming personas</div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PERSONAS.map((p, i) => {
+              const Icon = p.icon;
+              return (
+                <div key={i} className={`p-5 border rounded-lg bg-card ${p.color.split(' ')[2]}`}>
+                  <div className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium mb-3 ${p.color}`}>
+                    <Icon className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    {p.tier}
+                  </div>
+                  <div className="font-serif text-base mb-1.5">{p.title}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{p.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+
+        {/* ── Pain Points ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">04 — Key pain points uncovered</div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {PAIN_POINTS.map(p => (
+              <div key={p.n} className="flex gap-4 p-5 border border-border rounded-lg bg-card">
+                <div className="font-mono text-xs text-accent shrink-0 mt-0.5">{p.n}</div>
+                <div>
+                  <div className="font-serif text-sm mb-1">{p.t}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{p.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+
+        {/* ── Concept Validation — Top Benefits ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">05 — Concept validation: top desired benefits</div>
+          <button
+            type="button"
+            onClick={() => setBenefitsOpen(v => !v)}
+            className="w-full flex items-center justify-between p-4 min-h-[52px] border border-border rounded-lg bg-card hover:border-foreground/25 transition-colors mb-3 touch-manipulation"
+          >
+            <div className="text-sm font-medium">Top 5 Benefits Across All Spend Segments</div>
+            {benefitsOpen ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
+          </button>
+          {benefitsOpen && (
+            <div className="space-y-2">
+              {TOP_BENEFITS.map(b => (
+                <div key={b.rank} className="flex gap-4 p-4 border border-border rounded-lg bg-card items-start">
+                  <div className="font-mono text-xs text-accent shrink-0 mt-0.5">{b.rank}</div>
+                  <div>
+                    <div className="font-serif text-sm mb-0.5">{b.benefit}</div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{b.note}</p>
+                  </div>
+                </div>
+              ))}
+              <div className="p-4 border border-border rounded-lg bg-secondary/30">
+                <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2">Other features desired by gamers</div>
+                <div className="flex flex-wrap gap-2">
+                  {OTHER_DESIRED.map(f => (
+                    <span key={f} className="text-[11px] px-2.5 py-1 border border-border rounded-full text-muted-foreground bg-card">{f}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+
+        {/* ── Usability Testing ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">06 — Usability testing insights <span className="normal-case tracking-normal">(20 participants · 60–75 min · 4 tasks)</span></div>
+
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {[
+              {
+                icon: CheckCircle2, color: 'text-emerald-500', title: 'Home Screen', stat: '20/20',
+                note: 'All 20 participants navigated the redesigned home without confusion. 16 out of 20 found their preferred games faster than before. 12 explicitly mentioned the screen felt "less cluttered." Users responded well to the color-coded category buttons and said the layout matched how they mentally grouped game types.',
+              },
+              {
+                icon: CheckCircle2, color: 'text-emerald-500', title: 'Special Events', stat: '17/20',
+                note: '17 gamers appreciated the prominent top placement — they relied on Special Events for quick, high-value earning opportunities. 3 participants (passive, low-frequency players) preferred this section pushed down since they rarely engaged with tournaments. 1 user suggested replacing static images with short video clips to better convey event stakes.',
+              },
+              {
+                icon: CheckCircle2, color: 'text-emerald-500', title: 'Games For You', stat: '20/20',
+                note: 'Universally praised. Every participant valued seeing their recently played games surfaced immediately — this reduced the time spent searching and matched their habit of returning to familiar games to minimise loss risk. 2 users also requested this section appear even higher on the screen, reinforcing its importance as the primary entry point.',
+              },
+              {
+                icon: Users, color: 'text-blue-500', title: 'Fantasy Screen', stat: '15/20',
+                note: 'Gamers liked the breadth of money entry brackets (₹2 to ₹1,00,000), which removed a key barrier for low-confidence players. 15 out of 20 appreciated seeing player names and profile photos instead of anonymous icons, as it increased perceived fairness. 9 participants requested a visible counter showing selected vs remaining player slots — reducing the mental load of keeping count manually. 3 non-Fantasy users had no strong feedback.',
+              },
+              {
+                icon: MessageCircle, color: 'text-violet-500', title: 'Chat + Livestreams', stat: '12/20',
+                note: '12 users found value in merging Chats and Livestreams into a single social tab — it reduced navigation fragmentation. 8 were already occasional Livestream viewers; 4 said they planned to use it. 9 users said they watch streams passively to learn strategies. However, 2 noted that most streamers use Livestream for personal broadcasting rather than actual gameplay — diluting its educational value.',
+              },
+              {
+                icon: Wallet, color: 'text-amber-500', title: 'Wallet Screen', stat: '17/20',
+                note: 'The restructured Wallet screen resolved confusion between Winning Cash, Deposit Cash, and Bonus Cash — all 20 participants correctly identified what each balance type meant. However, Bonus Cash remained a universal frustration: all participants complained that bonus points couldn\'t be withdrawn, making the feature feel deceptive. This became a critical redesign input — either allow partial withdrawal or clearly communicate terms upfront to reset expectations.',
+              },
+            ].map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <div key={i} className="p-4 border border-border rounded-lg bg-card flex gap-3">
+                  <Icon className={`h-4 w-4 ${s.color} shrink-0 mt-0.5`} strokeWidth={1.5} />
+                  <div>
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <div className="text-xs font-medium">{s.title}</div>
+                      <span className="text-[10px] font-mono text-muted-foreground">{s.stat}</span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">{s.note}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+
+        {/* ── Before vs After Radar ── */}
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">07 — Before vs. after redesign</div>
+          <button
+            type="button"
+            onClick={() => setRadarOpen(v => !v)}
+            className="w-full flex items-center justify-between p-4 min-h-[52px] border border-border rounded-lg bg-card hover:border-foreground/25 transition-colors mb-3 touch-manipulation"
+          >
+            <span className="text-sm font-medium">UX Quality Dimensions — Pre & Post Redesign</span>
+            {radarOpen ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
+          </button>
+          {radarOpen && (
+            <div className="border border-border rounded-lg bg-card p-6">
+              <ResponsiveContainer width="100%" height={300}>
+                <RadarChart data={RADAR_DATA}>
+                  <PolarGrid stroke="#e5e0d8" />
+                  <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11, fill: '#9c8d80' }} />
+                  <Radar name="Before" dataKey="before" stroke="#f87171" fill="#f87171" fillOpacity={0.2} strokeWidth={1.5} />
+                  <Radar name="After" dataKey="after" stroke={ACCENT} fill={ACCENT} fillOpacity={0.25} strokeWidth={1.5} />
+                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Tooltip contentStyle={{ fontSize: 12, border: '1px solid #e5e0d8', borderRadius: 6 }} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </div>
+
+
+        {/* ── Outcomes ── */}
+        <div className="border border-border rounded-lg bg-card overflow-hidden">
+          <div className="px-6 pt-6 pb-4 border-b border-border">
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">08 — Impact & outcomes</div>
+            <div className="font-serif text-xl">The redesign delivered on every metric that mattered.</div>
+          </div>
+          <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+            {[
+              { icon: TrendingUp, color: 'text-emerald-500', title: 'Retention', detail: 'Users now engaged well beyond 2–3 sessions — the critical drop-off milestone was eliminated.' },
+              { icon: ShieldCheck, color: 'text-blue-500', title: 'Trust', detail: 'Simplified language and clearer UI reduced confusion, building confidence to spend and return.' },
+              { icon: Trophy, color: 'text-amber-500', title: 'Revenue', detail: 'Millions of Rupees in monthly revenue impact from improved engagement and reduced churn.' },
+            ].map(o => {
+              const Icon = o.icon;
+              return (
+                <div key={o.title} className="p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Icon className={`h-4 w-4 ${o.color}`} strokeWidth={1.5} />
+                    <div className="font-serif text-base">{o.title}</div>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{o.detail}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+  );
+}
+
+
+
+
+src/components/portfolio/Hero.jsx 
+import React, { useEffect, useRef } from 'react';
+import { ArrowUpRight, Download } from 'lucide-react';
+
+
+const TAGS = ['Mixed Methods', 'Behavioral Insights', 'E-commerce', 'Retail Strategy', 'Segmentation', 'Usability Testing', 'Survey Design'];
+
+
+export default function Hero() {
+  const goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const kickerRef = useRef(null);
+  const headRef = useRef(null);
+  const subRef = useRef(null);
+  const ctaRef = useRef(null);
+
+
+  useEffect(() => {
+    const els = [kickerRef, headRef, subRef, ctaRef];
+    els.forEach((r, i) => {
+      if (r.current) {
+        r.current.style.animationDelay = `${i * 0.1}s`;
+        r.current.classList.add('fade-up');
+      }
+    });
+  }, []);
+
+
+  return (
+    <section id="home" className="pt-28 md:pt-40 pb-16 md:pb-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+
+
+        {/* Top kicker */}
+        <div ref={kickerRef} className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-6">
+          <span className="h-px w-8 bg-accent inline-block" />
+          UX Researcher · Toronto, Canada
+        </div>
+
+
+        {/* Headline */}
+        <h1 ref={headRef} className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[68px] leading-[1.04] tracking-tight max-w-4xl mb-6">
+          Toronto-based researcher
+          <span className="text-accent italic"> ready</span>
+          <span className="block text-muted-foreground font-light">for any challenge.</span>
+        </h1>
+
+
+        {/* Subheading */}
+        <p ref={subRef} className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-10">
+          I craft and optimize digital experiences grounded in human behavior — bringing curiosity,
+          rigour, and a dash of creativity to every research challenge. From behavioral insights to
+          strategic synthesis, I help teams understand what people truly need.
+        </p>
+
+
+        {/* CTAs */}
+        <div ref={ctaRef} className="flex flex-wrap gap-3 mb-10">
+          <button
+            onClick={() => goTo('projects')}
+            className="group inline-flex items-center gap-2 bg-foreground text-background px-5 py-3 rounded-md text-sm font-medium hover:opacity-90 transition-opacity"
+          >
+            View Projects
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </button>
+          <a
+            href="https://media.base44.com/files/public/69e1dcaf901a409e0d032204/278303401_KhyatiShah_Researchanalyst.docx"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-border px-5 py-3 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
+          >
+            <Download className="h-4 w-4" />
+            Download Resume
+          </a>
+        </div>
+
+
+        {/* Tags */}
+        <div className="flex flex-wrap gap-2 mb-10">
+          {TAGS.map(t => (
+            <span key={t} className="text-xs px-3 py-1.5 border border-border rounded-full text-muted-foreground bg-card">
+              {t}
+            </span>
+          ))}
+        </div>
+
+
+
+
+
+
+      </div>
+    </section>
+  );
+}
+
+
+
+
+src/components/portfolio/HeroVisual.jsx 
+import React from 'react';
+
+
+export default function HeroVisual() {
+  const bars = [42, 68, 55, 81, 34, 72, 58, 90, 46];
+  return (
+    <div className="relative w-full rounded-lg border border-border bg-card overflow-hidden">
+      <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-border">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-accent" />
+          <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Research panel</span>
+        </div>
+        <span className="text-[11px] text-muted-foreground font-mono">2019–2025</span>
+      </div>
+
+
+      <div className="px-5 py-5 space-y-6">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-3">
+            Segment engagement
+          </div>
+          <div className="flex items-end gap-1.5 h-24">
+            {bars.map((h, i) => (
+              <div key={i} className="flex-1">
+                <div
+                  className="w-full rounded-sm bg-foreground"
+                  style={{ height: `${h}%`, opacity: 0.12 + (h / 100) * 0.75 }}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-between mt-2 text-[10px] text-muted-foreground font-mono">
+            <span>Budget</span><span>Mid</span><span>Premium</span>
+          </div>
+        </div>
+
+
+        <div className="grid grid-cols-3 gap-3">
+          {[{ k: '142', l: 'Studies' }, { k: '28', l: 'Segments' }, { k: '9', l: 'Markets' }].map((m, i) => (
+            <div key={i} className="border border-border rounded-md p-3">
+              <div className="font-serif text-2xl">{m.k}</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mt-1">{m.l}</div>
+            </div>
+          ))}
+        </div>
+
+
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-3">
+            Signal quality
+          </div>
+          <div className="space-y-2">
+            {[{ l: 'Behavioral', v: 92 }, { l: 'Attitudinal', v: 74 }, { l: 'Transactional', v: 86 }].map((r, i) => (
+              <div key={i} className="flex items-center gap-3 text-[11px]">
+                <span className="w-24 text-muted-foreground">{r.l}</span>
+                <div className="flex-1 h-1 bg-secondary rounded-full overflow-hidden">
+                  <div className="h-full bg-accent" style={{ width: `${r.v}%` }} />
+                </div>
+                <span className="font-mono text-muted-foreground w-6 text-right">{r.v}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+
+      <div className="px-5 pb-4 text-[10px] uppercase tracking-[0.22em] text-muted-foreground text-right">
+        fig. 01 — overview
+      </div>
+    </div>
+  );
+}
+
+
+
+
+src/components/portfolio/MyntraCaseStudy.jsx 
+import React from 'react';
+import CaseNav from './myntra/CaseNav';
+import CaseOverview from './myntra/CaseOverview';
+import ResearchQuestion from './myntra/ResearchQuestion';
+import Objectives from './myntra/Objectives';
+import Methodology from './myntra/Methodology';
+import KeyFindings from './myntra/KeyFindings';
+import ResearchVisuals from './myntra/ResearchVisuals';
+import Recommendations from './myntra/Recommendations';
+import Outcomes from './myntra/Outcomes';
+
+
+export default function MyntraCaseStudy() {
+  return (
+    <section id="myntra-case" className="py-20 md:py-28 border-t border-border bg-card/50">
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-3">
+          <span className="h-px w-8 bg-accent inline-block" />
+          Featured case study
+        </div>
+        <p className="text-muted-foreground text-sm mb-12 max-w-xl">
+          A long-form behavioral study presented as a complete research deliverable.
+        </p>
+
+
+        <div className="grid lg:grid-cols-[200px_1fr] gap-12 lg:gap-16">
+          <CaseNav />
+          <div className="space-y-16 md:space-y-20">
+            <CaseOverview />
+            <ResearchQuestion />
+            <Objectives />
+            <Methodology />
+            <KeyFindings />
+            <ResearchVisuals />
+            <Recommendations />
+            <Outcomes />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+src/components/portfolio/Nav.jsx 
+import React, { useEffect, useState } from 'react';
+import { Moon, Sun, Menu, X } from 'lucide-react';
+import { useTheme } from '@/lib/theme';
+import { cn } from '@/lib/utils';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+
+const HOME_SECTIONS = [
+  { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Projects' },
+];
+
+
+export default function Nav() {
+  const { theme, toggle } = useTheme();
+  const [active, setActive] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === '/';
+  const isAbout = location.pathname === '/about';
+
+
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      const offsets = HOME_SECTIONS.map(s => {
+        const el = document.getElementById(s.id);
+        if (!el) return { id: s.id, top: Infinity };
+        return { id: s.id, top: Math.abs(el.getBoundingClientRect().top - 120) };
+      });
+      offsets.sort((a, b) => a.top - b.top);
+      setActive(offsets[0].id);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
+
+
+  useEffect(() => {
+    setScrolled(true);
+  }, []);
+
+
+  const goSection = (id) => {
+    setOpen(false);
+    if (!isHome) {
+      navigate('/');
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 100);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+
+  return (
+    <header className={cn(
+      'fixed top-0 inset-x-0 z-50 transition-all duration-300',
+      scrolled ? 'bg-background/90 backdrop-blur-md border-b border-border' : 'bg-transparent'
+    )}>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 h-16 flex items-center justify-between">
+        <Link to="/" className="font-serif text-[17px] tracking-tight">
+          <span className="font-medium">Khyati Shah</span>
+          <span className="text-muted-foreground font-light"> — Research</span>
+        </Link>
+
+
+        <nav className="hidden md:flex items-center gap-0.5">
+          {HOME_SECTIONS.map(s => (
+            <button
+              key={s.id}
+              onClick={() => goSection(s.id)}
+              className={cn(
+                'relative px-3 py-2 text-sm rounded-md transition-colors',
+                isHome && active === s.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              {s.label}
+              {isHome && active === s.id && (
+                <span className="absolute bottom-1 left-3 right-3 h-px bg-accent" />
+              )}
+            </button>
+          ))}
+          <Link
+            to="/about"
+            onClick={() => setOpen(false)}
+            className={cn(
+              'relative px-3 py-2 text-sm rounded-md transition-colors',
+              isAbout ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            About
+            {isAbout && <span className="absolute bottom-1 left-3 right-3 h-px bg-accent" />}
+          </Link>
+          <button
+            onClick={() => goSection('contact')}
+            className="relative px-3 py-2 text-sm rounded-md text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Contact
+          </button>
+        </nav>
+
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={toggle}
+            aria-label="Toggle theme"
+            className="h-9 w-9 rounded-md border border-border hover:bg-secondary flex items-center justify-center transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button
+            onClick={() => setOpen(v => !v)}
+            aria-label="Menu"
+            className="md:hidden h-9 w-9 rounded-md border border-border flex items-center justify-center"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+
+      {open && (
+        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md">
+          <div className="px-5 py-4 flex flex-col gap-1">
+            {HOME_SECTIONS.map(s => (
+              <button
+                key={s.id}
+                onClick={() => { setOpen(false); goSection(s.id); }}
+                className="text-left px-3 py-3 text-sm rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+              >
+                {s.label}
+              </button>
+            ))}
+            <Link
+              to="/about"
+              onClick={() => setOpen(false)}
+              className={cn(
+                'text-left px-3 py-3 text-sm rounded-md transition-colors',
+                isAbout ? 'text-foreground bg-secondary' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+              )}
+            >
+              About
+            </Link>
+            <button
+              onClick={() => { setOpen(false); goSection('contact'); }}
+              className="text-left px-3 py-3 text-sm rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            >
+              Contact
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+
+
+
+src/components/portfolio/OtherProjects.jsx 
+import React from 'react';
+
+
+const PREVIEWS = [
+  {
+    id: 'project-omnichannel',
+    n: '02',
+    title: 'Omnichannel Shopping Journey Optimization',
+    domain: 'Retail · Omnichannel',
+    duration: '3 months',
+    output: 'Journey redesign roadmap',
+    stats: [
+      { value: '24', label: 'Participants' },
+      { value: '6 wk', label: 'Session data' },
+      { value: '14 d', label: 'Diary study' },
+      { value: '3', label: 'Priority fixes' },
+    ],
+    methods: ['Contextual Inquiry', 'Session Analysis', 'Diary Study'],
+  },
+  {
+    id: 'project-loyalty',
+    n: '03',
+    title: 'Loyalty & Repeat Purchase Behavior Study',
+    domain: 'Retail · Loyalty',
+    duration: '8 weeks',
+    output: 'Program strategy + tiered redesign brief',
+    stats: [
+      { value: '18', label: 'Interviews' },
+      { value: '12 mo', label: 'Purchase data' },
+      { value: '4', label: 'Behavioral archetypes' },
+      { value: '1', label: 'Redesign brief' },
+    ],
+    methods: ['In-depth Interviews', 'Transactional Analysis', 'Behavioral Segmentation'],
+  },
+];
+
+
+export default function OtherProjects() {
+  return (
+    <section className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+        <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-10">
+          <span className="h-px w-8 bg-accent inline-block" />
+          Additional case studies
+        </div>
+
+
+        <div className="grid md:grid-cols-2 gap-5">
+          {PREVIEWS.map(p => (
+            <article key={p.id} id={p.id} className="border border-border rounded-lg bg-card overflow-hidden scroll-mt-24">
+              {/* Header */}
+              <div className="px-7 pt-7 pb-5 border-b border-border">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-xs text-muted-foreground">{p.n}</span>
+                  <div className="flex flex-wrap gap-1.5 justify-end">
+                    {p.methods.map(m => (
+                      <span key={m} className="text-[10px] px-2 py-0.5 rounded-full border border-border bg-secondary text-muted-foreground">
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <h3 className="font-serif text-xl md:text-2xl leading-snug">{p.title}</h3>
+                <div className="flex gap-3 mt-2 text-[11px] text-muted-foreground">
+                  <span className="uppercase tracking-[0.15em]">{p.domain}</span>
+                  <span>·</span>
+                  <span>{p.duration}</span>
+                </div>
+              </div>
+
+
+              {/* Stats grid */}
+              <div className="grid grid-cols-4 divide-x divide-border border-b border-border">
+                {p.stats.map(s => (
+                  <div key={s.label} className="py-4 px-3 text-center">
+                    <div className="font-serif text-2xl text-foreground">{s.value}</div>
+                    <div className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground mt-0.5">{s.label}</div>
+                  </div>
+                ))}
+              </div>
+
+
+              {/* Output */}
+              <div className="px-7 py-4 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+                <span className="text-xs text-muted-foreground">
+                  <span className="text-foreground font-medium">Output:</span> {p.output}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+src/components/portfolio/ProjectCard.jsx 
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+
+const DOMAIN_COLORS = {
+  'E-commerce': 'bg-amber-50 text-amber-700 border-amber-200',
+  'Retail': 'bg-stone-100 text-stone-600 border-stone-200',
+  'Fashion': 'bg-rose-50 text-rose-600 border-rose-200',
+  'Omnichannel': 'bg-sky-50 text-sky-600 border-sky-200',
+  'Loyalty': 'bg-violet-50 text-violet-600 border-violet-200',
+  'Education': 'bg-blue-50 text-blue-700 border-blue-200',
+  'GenAI': 'bg-indigo-50 text-indigo-600 border-indigo-200',
+  'Gaming': 'bg-green-50 text-green-700 border-green-200',
+  'Mobile': 'bg-teal-50 text-teal-600 border-teal-200',
+  'Sustainability': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  'Consumer': 'bg-lime-50 text-lime-700 border-lime-200',
+};
+
+
+const VISUAL_ACCENTS = [
+  // Pricing / Myntra — bar chart silhouette
+  <svg viewBox="0 0 120 60" fill="none" className="w-full h-full" key="0">
+    <rect x="8" y="32" width="14" height="24" rx="2" fill="currentColor" opacity="0.15" />
+    <rect x="28" y="18" width="14" height="38" rx="2" fill="currentColor" opacity="0.25" />
+    <rect x="48" y="8" width="14" height="48" rx="2" fill="currentColor" opacity="0.35" />
+    <rect x="68" y="22" width="14" height="34" rx="2" fill="currentColor" opacity="0.2" />
+    <rect x="88" y="12" width="14" height="44" rx="2" fill="currentColor" opacity="0.3" />
+    <line x1="4" y1="56" x2="116" y2="56" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1" />
+  </svg>,
+  // Omnichannel — journey flow
+  <svg viewBox="0 0 120 60" fill="none" className="w-full h-full" key="1">
+    <circle cx="15" cy="30" r="9" fill="currentColor" opacity="0.2" />
+    <circle cx="15" cy="30" r="5" fill="currentColor" opacity="0.4" />
+    <line x1="24" y1="30" x2="40" y2="30" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="3 2" />
+    <rect x="40" y="21" width="18" height="18" rx="3" fill="currentColor" opacity="0.2" />
+    <rect x="43" y="24" width="12" height="12" rx="2" fill="currentColor" opacity="0.3" />
+    <line x1="58" y1="30" x2="74" y2="30" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="3 2" />
+    <circle cx="83" cy="30" r="9" fill="currentColor" opacity="0.15" />
+    <rect x="78" y="25" width="10" height="10" rx="1" fill="currentColor" opacity="0.35" />
+    <line x1="92" y1="30" x2="104" y2="30" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="3 2" />
+    <polygon points="104,25 113,30 104,35" fill="currentColor" opacity="0.25" />
+  </svg>,
+  // Loyalty — segments / donut
+  <svg viewBox="0 0 120 60" fill="none" className="w-full h-full" key="2">
+    <circle cx="60" cy="30" r="24" stroke="currentColor" strokeOpacity="0.15" strokeWidth="8" />
+    <path d="M60 6 A24 24 0 0 1 84 30" stroke="currentColor" strokeOpacity="0.5" strokeWidth="8" strokeLinecap="round" />
+    <path d="M84 30 A24 24 0 0 1 60 54" stroke="currentColor" strokeOpacity="0.3" strokeWidth="8" strokeLinecap="round" />
+    <path d="M60 54 A24 24 0 0 1 36 30" stroke="currentColor" strokeOpacity="0.18" strokeWidth="8" strokeLinecap="round" />
+    <circle cx="60" cy="30" r="12" fill="currentColor" opacity="0.06" />
+    <circle cx="60" cy="30" r="4" fill="currentColor" opacity="0.2" />
+  </svg>,
+];
+
+
+export default function ProjectCard({ index, title, domain, role, duration, impact, anchor, page, featured, comingSoon }) {
+  const navigate = useNavigate();
+  const go = () => {
+    if (comingSoon) return;
+    if (page) navigate(page);
+    else if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
+  };
+  const tags = domain.split(' · ');
+
+
+  return (
+    <article
+      onClick={go}
+      className={`group border border-border rounded-lg bg-card flex flex-col overflow-hidden transition-all card-lift ${comingSoon ? 'opacity-60 cursor-default' : 'hover:border-foreground/30 cursor-pointer'}`}
+    >
+      {/* Visual accent strip */}
+      <div className="h-28 bg-secondary/60 relative overflow-hidden text-accent flex items-center justify-center px-8">
+        <div className="w-full max-w-[200px] h-20 opacity-80">
+          {VISUAL_ACCENTS[(index - 1) % VISUAL_ACCENTS.length]}
+        </div>
+        <div className="absolute top-4 left-4 font-mono text-[10px] text-muted-foreground">
+          {String(index).padStart(2, '0')} {featured ? '· Featured' : ''} {comingSoon ? '· Coming Soon' : ''}
+        </div>
+        <ArrowUpRight className="absolute top-4 right-4 h-4 w-4 text-muted-foreground group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+      </div>
+
+
+      {/* Content */}
+      <div className="p-6 flex flex-col flex-1">
+        {/* Tags */}
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {tags.map(tag => (
+            <span key={tag} className={`text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 rounded-full border font-medium ${DOMAIN_COLORS[tag] || 'bg-muted text-muted-foreground border-border'}`}>
+              {tag}
+            </span>
+          ))}
+        </div>
+
+
+        <h3 className="font-serif text-xl leading-snug mb-4">{title}</h3>
+
+
+        {/* Metadata row */}
+        <div className="flex gap-4 text-[11px] text-muted-foreground mt-auto pt-4 border-t border-border">
+          <span>{role}</span>
+          <span className="text-border">·</span>
+          <span>{duration}</span>
+          <span className="ml-auto inline-flex items-center gap-1.5 text-accent font-medium">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />{impact}
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+
+
+
+src/components/portfolio/ResearchApproach.jsx 
+import React from 'react';
+import { Search, FlaskConical, GitMerge, Zap } from 'lucide-react';
+
+
+const STEPS = [
+  {
+    n: '01',
+    icon: Search,
+    t: 'Frame',
+    sub: 'Define the right question',
+    color: 'text-amber-600',
+    bg: 'bg-amber-50',
+  },
+  {
+    n: '02',
+    icon: FlaskConical,
+    t: 'Choose',
+    sub: 'Match method to evidence needed',
+    color: 'text-sky-600',
+    bg: 'bg-sky-50',
+  },
+  {
+    n: '03',
+    icon: GitMerge,
+    t: 'Synthesize',
+    sub: 'Triangulate across sources',
+    color: 'text-violet-600',
+    bg: 'bg-violet-50',
+  },
+  {
+    n: '04',
+    icon: Zap,
+    t: 'Drive Action',
+    sub: 'Reduce ambiguity, unlock direction',
+    color: 'text-emerald-600',
+    bg: 'bg-emerald-50',
+  },
+];
+
+
+const METHODS = ['Diary Studies', 'In-depth Interviews', 'Usability Testing', 'Survey Research', 'Data Analysis', 'Contextual Inquiry', 'Card Sorting', 'A/B Experiment Design'];
+const STAKEHOLDERS = ['Product', 'Design', 'Merchandising', 'Marketing', 'Commercial Strategy', 'Executive Leadership'];
+const DECISIONS = ['Roadmap prioritization', 'Platform positioning', 'Pricing strategy', 'Feature scoping', 'Segment targeting'];
+
+
+export default function ResearchApproach() {
+  return (
+    <section id="approach" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+
+
+        <div className="mb-12">
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-5">
+            <span className="h-px w-8 bg-accent inline-block" />
+            How I work
+          </div>
+          <h2 className="font-serif text-3xl md:text-[44px] leading-[1.06] tracking-tight max-w-xl">
+            Business questions → Evidence → Direction
+          </h2>
+        </div>
+
+
+        {/* Process flow — visual */}
+        <div className="relative mb-10">
+          {/* Connector line desktop */}
+          <div className="hidden lg:block absolute top-14 left-[12.5%] right-[12.5%] h-px bg-border z-0" />
+
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {STEPS.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <div key={i} className="relative z-10 flex flex-col items-center text-center">
+                  {/* Icon node */}
+                  <div className={`h-14 w-14 rounded-full ${s.bg} ${s.color} flex items-center justify-center mb-4 border border-border ring-4 ring-background`}>
+                    <Icon className="h-6 w-6" strokeWidth={1.5} />
+                  </div>
+                  <div className="font-mono text-[10px] text-muted-foreground mb-1">{s.n}</div>
+                  <div className="font-serif text-lg mb-1">{s.t}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed max-w-[140px]">{s.sub}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+
+        {/* Three supporting panels */}
+        <div className="mt-6 grid md:grid-cols-3 gap-4">
+          {[
+            { label: 'Methods', items: METHODS },
+            { label: 'Stakeholders', items: STAKEHOLDERS },
+            { label: 'Decisions influenced', items: DECISIONS },
+          ].map(({ label, items }) => (
+            <div key={label} className="p-5 border border-border rounded-lg bg-card">
+              <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-3">{label}</div>
+              <div className="flex flex-wrap gap-1.5">
+                {items.map(item => (
+                  <span key={item} className="text-[11px] px-2.5 py-1 border border-border rounded-full text-muted-foreground bg-secondary/50">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+src/components/portfolio/SectionHeader.jsx 
+import React from 'react';
+
+
+export default function SectionHeader({ kicker, title, intro, align = 'left' }) {
+  return (
+    <div className={`${align === 'center' ? 'mx-auto text-center max-w-2xl' : 'max-w-2xl'}`}>
+      {kicker && (
+        <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-5">
+          <span className="h-px w-8 bg-accent inline-block" />
+          {kicker}
+        </div>
+      )}
+      <h2 className="font-serif text-3xl md:text-[44px] leading-[1.06] tracking-tight">
+        {title}
+      </h2>
+      {intro && (
+        <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed">
+          {intro}
+        </p>
+      )}
+    </div>
+  );
+}
+
+
+src/components/portfolio/SustainabilityCaseStudy.jsx 
+import React, { useState, useEffect, useRef } from 'react';
+import { Leaf, Users, Target, TrendingUp, AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, ShoppingBag, Recycle, Globe, BookOpen } from 'lucide-react';
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  RadarChart, PolarGrid, PolarAngleAxis, Radar, Legend,
+} from 'recharts';
+
+
+function RevealSection({ children, className = '' }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { el.classList.add('visible'); obs.disconnect(); } },
+      { threshold: 0.08 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
+}
+
+
+// ── Data ─────────────────────────────────────────────────────────────────────
+
+
+const BARRIERS = [
+  { name: 'Price Premium', value: 72 },
+  { name: 'Limited Access', value: 58 },
+  { name: 'Greenwashing Distrust', value: 54 },
+  { name: 'Lack of Awareness', value: 41 },
+  { name: 'Habit & Convenience', value: 67 },
+  { name: 'Social Norms', value: 35 },
+];
+
+
+const DRIVERS = [
+  { name: 'Personal Values', value: 78 },
+  { name: 'Cost Savings', value: 65 },
+  { name: 'Brand Trust', value: 60 },
+  { name: 'Social Influence', value: 52 },
+  { name: 'Ease of Access', value: 70 },
+  { name: 'Environmental Guilt', value: 45 },
+];
+
+
+const RADAR_DATA = [
+  { subject: 'Awareness', current: 42, ideal: 85 },
+  { subject: 'Intent', current: 61, ideal: 88 },
+  { subject: 'Action', current: 29, ideal: 80 },
+  { subject: 'Loyalty', current: 24, ideal: 75 },
+  { subject: 'Advocacy', current: 18, ideal: 70 },
+  { subject: 'Trust', current: 35, ideal: 82 },
+];
+
+
+const SEGMENTS = [
+  {
+    title: 'Committed Green',
+    pct: '18%',
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    desc: 'Actively seeks sustainable options, willing to pay a premium. Brand loyalty is high if values align. Advocates within peer networks.',
+  },
+  {
+    title: 'Aspiring Sustainable',
+    pct: '34%',
+    color: 'bg-blue-50 text-blue-700 border-blue-200',
+    desc: 'Aware and willing but constrained by price and access. Largest segment — highest growth opportunity with the right nudges.',
+  },
+  {
+    title: 'Convenience First',
+    pct: '31%',
+    color: 'bg-amber-50 text-amber-700 border-amber-200',
+    desc: 'Sustainability is a secondary factor. Defaults to familiar habits. Price signals and easy alternatives can shift behavior.',
+  },
+  {
+    title: 'Disengaged',
+    pct: '17%',
+    color: 'bg-rose-50 text-rose-700 border-rose-200',
+    desc: 'Low awareness and low motivation. Systemic design and policy-level interventions are needed to reach this segment.',
+  },
+];
+
+
+const PHASES = [
+  { n: '01', t: 'Desk Research & Literature Review', d: 'Reviewed 40+ academic and industry sources on sustainable consumption theory, behavior change models, and consumer psychology across retail, food, and fashion sectors.' },
+  { n: '02', t: 'Qualitative Interviews', d: '22 in-depth interviews across 4 behavioral segments — exploring purchase triggers, guilt patterns, brand perception, and actual vs stated behavior gaps.' },
+  { n: '03', t: 'Survey Validation', d: 'Quantitative survey with 180 respondents to validate qualitative findings, rank barriers & drivers, and establish segment size estimates.' },
+  { n: '04', t: 'Behavioral Mapping', d: 'Mapped the full consumer decision journey for sustainable products — from awareness through purchase and repeat behavior — identifying key friction and drop-off points.' },
+];
+
+
+const PAIN_POINTS = [
+  { n: '01', t: 'Intention–Action Gap', d: '61% express intent to buy sustainable; only 29% follow through. Structural friction (price, access, complexity) explains the majority of the gap.' },
+  { n: '02', t: 'Greenwashing Erodes Trust', d: '54% distrust sustainability claims. Without third-party verification or transparent sourcing, eco-labels often backfire.' },
+  { n: '03', t: 'Inconvenience Kills Conversion', d: 'Sustainable options require more cognitive effort — more research, harder to find, more steps to purchase. Convenience is the decisive factor for 67%.' },
+  { n: '04', t: 'Price Perceived as Penalty', d: '72% cite price as the #1 barrier — but 48% would switch at price parity. The challenge is perception as much as economics.' },
+];
+
+
+const RECOMMENDATIONS = [
+  { n: '01', t: 'Default to Sustainable', d: 'Make sustainable options the default — pre-select eco variants, surface them first in search. Opt-out design reduces friction dramatically.' },
+  { n: '02', t: 'Radical Transparency', d: 'Replace vague eco-labels with specific, verifiable impact metrics (kg CO₂ saved, % recycled material). Trust is built through specificity.' },
+  { n: '03', t: 'Price Perception Reframe', d: 'Communicate total cost of ownership and long-term savings rather than upfront premium. Bundle with loyalty rewards to shift value perception.' },
+  { n: '04', t: 'Segment-Specific Nudges', d: 'Aspiring Sustainable segment needs access and social proof. Convenience First needs simplicity and price signals. One-size messaging fails both.' },
+  { n: '05', t: 'Community & Peer Influence', d: 'Leverage social proof and community-based challenges — Committed Greens are powerful amplifiers within peer networks if given the right platform.' },
+];
+
+
+const IMPACT = [
+  { v: '180+', label: 'Survey Respondents', sub: 'Quantitative validation', color: 'text-emerald-600' },
+  { v: '22', label: 'In-depth Interviews', sub: 'Qualitative depth', color: 'text-blue-600' },
+  { v: '4', label: 'Consumer Segments', sub: 'Behavioral archetypes', color: 'text-amber-600' },
+  { v: '5', label: 'Recommendations', sub: 'Behavior change framework', color: 'text-violet-600' },
+];
+
+
+const ACCENT = '#b45309';
+const ACCENT2 = '#3d3028';
+
+
+export default function SustainabilityCaseStudy() {
+  const [radarOpen, setRadarOpen] = useState(false);
+
+
+  return (
+    <section id="sustainability-case" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 space-y-14">
+
+
+        {/* ── Header ── */}
+        <div>
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-4">
+            <span className="h-px w-8 bg-accent inline-block" />
+            Case study · Sustainability · Mixed Methods Research
+          </div>
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mb-4">
+                <Leaf className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Sustainable Consumption · Consumer Behavior
+              </div>
+              <h2 className="font-serif text-3xl md:text-[38px] leading-[1.08] tracking-tight mb-3">
+                Why Consumers Don't Act on Their Green Values
+              </h2>
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-md mb-5">
+                A mixed-methods study into the intention–action gap in sustainable consumption — uncovering the structural, psychological, and social barriers that prevent eco-conscious intent from becoming actual behavior change.
+              </p>
+              <div className="border border-border rounded-lg bg-card p-5">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">Research Focus Areas</div>
+                <div className="flex flex-wrap gap-2">
+                  {['Consumer Psychology', 'Behavior Change', 'Sustainable Retail', 'Segmentation', 'Nudge Theory'].map(t => (
+                    <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-secondary border border-border text-muted-foreground">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+
+            {/* Impact stats */}
+            <div className="grid grid-cols-2 gap-3">
+              {IMPACT.map(m => (
+                <div key={m.label} className="border border-border rounded-lg bg-card p-4 text-center">
+                  <div className={`font-serif text-3xl mb-1 ${m.color}`}>{m.v}</div>
+                  <div className="text-xs font-medium leading-snug">{m.label}</div>
+                  <div className="text-[10px] text-muted-foreground mt-0.5">{m.sub}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+
+        {/* ── Problem + Goal ── */}
+        <RevealSection>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="p-6 border border-border rounded-lg bg-card">
+              <div className="flex items-center gap-2 mb-3">
+                <Globe className="h-4 w-4 text-emerald-500" strokeWidth={1.5} />
+                <span className="text-[10px] uppercase tracking-[0.2em] text-emerald-600 font-medium">The Context</span>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Consumer awareness of environmental issues is at an all-time high — yet sustainable market share remains in single digits. Understanding this paradox is the defining challenge of sustainable business strategy.
+              </p>
+            </div>
+            <div className="p-6 border border-border rounded-lg bg-card">
+              <div className="flex items-center gap-2 mb-3">
+                <AlertTriangle className="h-4 w-4 text-rose-500" strokeWidth={1.5} />
+                <span className="text-[10px] uppercase tracking-[0.2em] text-rose-600 font-medium">The Challenge</span>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The intention–action gap: 61% of consumers express strong intent to buy sustainably, yet only 29% actually do. Existing frameworks fail to explain <em>why</em> — or offer actionable paths to close the gap.
+              </p>
+            </div>
+            <div className="p-6 border border-border rounded-lg bg-card">
+              <div className="flex items-center gap-2 mb-3">
+                <Target className="h-4 w-4 text-blue-500" strokeWidth={1.5} />
+                <span className="text-[10px] uppercase tracking-[0.2em] text-blue-600 font-medium">The Goal</span>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Build a behavior change framework grounded in real consumer motivations — segmenting by behavioral readiness and surfacing the specific interventions most likely to shift each group toward sustainable action.
+              </p>
+            </div>
+          </div>
+        </RevealSection>
+
+
+        {/* ── Research Phases ── */}
+        <RevealSection>
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">01 — Research phases</div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {PHASES.map(s => (
+                <div key={s.n} className="p-4 border border-border rounded-lg bg-card">
+                  <div className="font-mono text-xs text-accent mb-2">{s.n}</div>
+                  <div className="font-serif text-sm mb-1.5">{s.t}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{s.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </RevealSection>
+
+
+        {/* ── Consumer Segments ── */}
+        <RevealSection>
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">02 — Consumer segments</div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {SEGMENTS.map((s, i) => (
+                <div key={i} className={`p-5 border rounded-lg bg-card ${s.color.split(' ')[2]}`}>
+                  <div className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium mb-3 ${s.color}`}>
+                    {s.pct} of consumers
+                  </div>
+                  <div className="font-serif text-base mb-1.5">{s.title}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </RevealSection>
+
+
+        {/* ── Key Findings — charts ── */}
+        <RevealSection>
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">03 — Key findings</div>
+            <div className="grid md:grid-cols-2 gap-5 mb-5">
+              <div className="p-6 border border-border rounded-lg bg-card">
+                <div className="font-serif text-base mb-1">Top Barriers to Sustainable Purchase</div>
+                <p className="text-xs text-muted-foreground mb-4">% of respondents citing each as a significant obstacle</p>
+                <ResponsiveContainer width="100%" height={210}>
+                  <BarChart data={BARRIERS} layout="vertical" margin={{ left: 8, right: 24, top: 0, bottom: 0 }}>
+                    <CartesianGrid horizontal={false} stroke="#e5e0d8" strokeDasharray="3 3" />
+                    <XAxis type="number" domain={[0, 100]} tickFormatter={v => `${v}%`} tick={{ fontSize: 10, fill: '#9c8d80' }} />
+                    <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#6b5f55' }} width={110} />
+                    <Tooltip formatter={v => [`${v}%`]} contentStyle={{ fontSize: 12, border: '1px solid #e5e0d8', borderRadius: 6 }} />
+                    <Bar dataKey="value" radius={[0, 3, 3, 0]} fill="#f87171" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="p-6 border border-border rounded-lg bg-card">
+                <div className="font-serif text-base mb-1">Key Drivers of Sustainable Choice</div>
+                <p className="text-xs text-muted-foreground mb-4">% of respondents who say each factor increases likelihood of purchase</p>
+                <ResponsiveContainer width="100%" height={210}>
+                  <BarChart data={DRIVERS} layout="vertical" margin={{ left: 8, right: 24, top: 0, bottom: 0 }}>
+                    <CartesianGrid horizontal={false} stroke="#e5e0d8" strokeDasharray="3 3" />
+                    <XAxis type="number" domain={[0, 100]} tickFormatter={v => `${v}%`} tick={{ fontSize: 10, fill: '#9c8d80' }} />
+                    <YAxis type="category" dataKey="name" tick={{ fontSize: 11, fill: '#6b5f55' }} width={110} />
+                    <Tooltip formatter={v => [`${v}%`]} contentStyle={{ fontSize: 12, border: '1px solid #e5e0d8', borderRadius: 6 }} />
+                    <Bar dataKey="value" radius={[0, 3, 3, 0]} fill={ACCENT} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+
+            {/* Intent vs action callout */}
+            <div className="border border-border rounded-lg bg-card overflow-hidden">
+              <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+                <div className="p-6 text-center">
+                  <div className="font-serif text-4xl text-emerald-600 mb-1">61%</div>
+                  <div className="text-xs font-medium">Express Sustainable Intent</div>
+                  <div className="text-[11px] text-muted-foreground mt-1">Say they want to buy sustainably</div>
+                </div>
+                <div className="p-6 text-center">
+                  <div className="font-serif text-4xl text-rose-500 mb-1">29%</div>
+                  <div className="text-xs font-medium">Actually Follow Through</div>
+                  <div className="text-[11px] text-muted-foreground mt-1">Convert intent into purchase</div>
+                </div>
+                <div className="p-6 text-center">
+                  <div className="font-serif text-4xl text-amber-600 mb-1">32pt</div>
+                  <div className="text-xs font-medium">The Intention–Action Gap</div>
+                  <div className="text-[11px] text-muted-foreground mt-1">The gap this research aims to close</div>
+                </div>
+              </div>
+              <div className="px-6 py-3 bg-secondary/30 border-t border-border flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+                <p className="text-xs text-muted-foreground"><span className="text-foreground font-medium">Key insight:</span> 48% of non-buyers say they would switch at price parity — suggesting perception of premium is the biggest leverage point, not actual cost.</p>
+              </div>
+            </div>
+          </div>
+        </RevealSection>
+
+
+        {/* ── Pain Points ── */}
+        <RevealSection>
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">04 — Core barriers uncovered</div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {PAIN_POINTS.map(p => (
+                <div key={p.n} className="flex gap-4 p-5 border border-border rounded-lg bg-card">
+                  <div className="font-mono text-xs text-accent shrink-0 mt-0.5">{p.n}</div>
+                  <div>
+                    <div className="font-serif text-sm mb-1">{p.t}</div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{p.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </RevealSection>
+
+
+        {/* ── Consumer Journey Radar ── */}
+        <RevealSection>
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">05 — Current vs. ideal consumer journey</div>
+            <button
+              type="button"
+              onClick={() => setRadarOpen(v => !v)}
+              className="w-full flex items-center justify-between p-4 min-h-[52px] border border-border rounded-lg bg-card hover:border-foreground/25 transition-colors mb-3 touch-manipulation"
+            >
+              <span className="text-sm font-medium">Sustainable Behavior Funnel — Current State vs. Potential</span>
+              {radarOpen ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
+            </button>
+            {radarOpen && (
+              <div className="border border-border rounded-lg bg-card p-6">
+                <ResponsiveContainer width="100%" height={300}>
+                  <RadarChart data={RADAR_DATA}>
+                    <PolarGrid stroke="#e5e0d8" />
+                    <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11, fill: '#9c8d80' }} />
+                    <Radar name="Current State" dataKey="current" stroke="#f87171" fill="#f87171" fillOpacity={0.2} strokeWidth={1.5} />
+                    <Radar name="Ideal / Potential" dataKey="ideal" stroke={ACCENT} fill={ACCENT} fillOpacity={0.25} strokeWidth={1.5} />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Tooltip contentStyle={{ fontSize: 12, border: '1px solid #e5e0d8', borderRadius: 6 }} />
+                  </RadarChart>
+                </ResponsiveContainer>
+              </div>
+            )}
+          </div>
+        </RevealSection>
+
+
+        {/* ── Recommendations ── */}
+        <RevealSection>
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">06 — Behavior change framework</div>
+            <p className="text-xs text-muted-foreground mb-4 max-w-2xl">
+              Five evidence-based interventions targeting the specific friction points identified across each consumer segment — from structural design changes to communication strategy.
+            </p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {RECOMMENDATIONS.map(r => (
+                <div key={r.n} className="p-4 border border-border rounded-lg bg-card">
+                  <div className="font-mono text-xs text-accent mb-2">{r.n}</div>
+                  <div className="font-serif text-sm mb-1.5">{r.t}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{r.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </RevealSection>
+
+
+        {/* ── Outcomes ── */}
+        <RevealSection>
+          <div className="border border-border rounded-lg bg-card overflow-hidden">
+            <div className="px-6 pt-6 pb-4 border-b border-border">
+              <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">07 — Impact & outcomes</div>
+              <div className="font-serif text-xl">A framework that bridges the gap between green values and green action.</div>
+            </div>
+            <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+              {[
+                { icon: Recycle, color: 'text-emerald-500', title: 'Segmentation Model', detail: 'Four behaviorally distinct consumer segments with tailored intervention strategies — moving beyond demographic targeting.' },
+                { icon: ShoppingBag, color: 'text-blue-500', title: 'Journey Mapping', detail: 'Full decision journey mapped from awareness to advocacy — pinpointing the exact moments where intent breaks down.' },
+                { icon: TrendingUp, color: 'text-amber-500', title: 'Actionable Framework', detail: 'Five prioritized interventions ranked by feasibility and estimated impact, ready for brand or policy application.' },
+              ].map(o => {
+                const Icon = o.icon;
+                return (
+                  <div key={o.title} className="p-5">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Icon className={`h-4 w-4 ${o.color}`} strokeWidth={1.5} />
+                      <div className="font-serif text-base">{o.title}</div>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{o.detail}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </RevealSection>
+
+
+      </div>
+    </section>
+  );
+}

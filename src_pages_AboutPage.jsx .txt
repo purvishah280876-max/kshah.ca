@@ -1,0 +1,25 @@
+﻿src/pages/AboutPage.jsx 
+import React from 'react';
+import { ThemeProvider } from '@/lib/theme';
+import Nav from '@/components/portfolio/Nav';
+import About from '@/components/portfolio/About';
+import Experience from '@/components/portfolio/Experience';
+import Contact from '@/components/portfolio/Contact';
+import Footer from '@/components/portfolio/Footer';
+
+
+export default function AboutPage() {
+  return (
+    <ThemeProvider>
+      <div className="min-h-screen bg-background text-foreground">
+        <Nav />
+        <main className="pt-16">
+          <About />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </ThemeProvider>
+  );
+}

@@ -1,0 +1,452 @@
+﻿src/components/portfolio/charts/BrandTreemap.jsx 
+import React from 'react';
+import { Treemap, ResponsiveContainer, Tooltip } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const rawData = [
+  { name: 'Roadster', size: 1800 }, { name: 'HRX', size: 1450 }, { name: 'Mango', size: 1200 },
+  { name: 'H&M', size: 1100 }, { name: 'Nike', size: 980 }, { name: 'Puma', size: 860 },
+  { name: 'Biba', size: 720 }, { name: 'W', size: 640 }, { name: 'Libas', size: 520 },
+  { name: 'Levis', size: 480 }, { name: 'Others', size: 1400 },
+];
+
+
+const CustomContent = ({ x, y, width, height, name, root, depth, colors }) => {
+  if (!width || !height || depth === 0) return null;
+  const idx = rawData.findIndex(d => d.name === name) % (colors?.length || 5);
+  const fill = colors?.[idx] || '#ccc';
+  return (
+    <g>
+      <rect x={x} y={y} width={width} height={height} fill={fill} stroke="hsl(var(--background))" strokeWidth={2} rx={2} />
+      {width > 55 && height > 26 && (
+        <text x={x + 7} y={y + 18} fontSize={11} fontFamily="var(--font-sans)" fill="hsl(var(--background))" fontWeight={500} opacity={0.9}>
+          {name}
+        </text>
+      )}
+    </g>
+  );
+};
+
+
+export default function BrandTreemap() {
+  const c = useChartColors();
+  const colors = [c.c1, c.c2, c.c3, c.c4, c.c5];
+  return (
+    <ResponsiveContainer width="100%" height={280}>
+      <Treemap data={rawData} dataKey="size" content={<CustomContent colors={colors} />}>
+        <Tooltip contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} formatter={(v, n, p) => [v, p?.payload?.name || n]} />
+      </Treemap>
+    </ResponsiveContainer>
+  );
+}
+
+
+src/components/portfolio/charts/CatalogueVsEngagement.jsx 
+
+
+import React from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const data = [
+  { tier: 'Budget', catalogue: 38, engagement: 56 },
+  { tier: 'Mid', catalogue: 42, engagement: 30 },
+  { tier: 'Premium', catalogue: 20, engagement: 14 },
+];
+
+
+export default function CatalogueVsEngagement() {
+  const c = useChartColors();
+  return (
+    <ResponsiveContainer width="100%" height={260}>
+      <BarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+        <CartesianGrid stroke={c.border} strokeDasharray="3 3" vertical={false} />
+        <XAxis dataKey="tier" stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <YAxis stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} unit="%" />
+        <Tooltip cursor={{ fill: c.c1a }} contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Legend wrapperStyle={{ fontSize: 12 }} iconType="circle" />
+        <Bar dataKey="catalogue" name="Catalogue share" fill={c.c2} radius={[3, 3, 0, 0]} />
+        <Bar dataKey="engagement" name="Engagement share" fill={c.c1} radius={[3, 3, 0, 0]} />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+src/components/portfolio/charts/CategoryRadar.jsx 
+import React from 'react';
+import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend, Tooltip } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const data = [
+  { dim: 'Habit', Beauty: 88, Apparel: 54, Accessories: 46 },
+  { dim: 'Impulse', Beauty: 42, Apparel: 72, Accessories: 80 },
+  { dim: 'Confidence', Beauty: 70, Apparel: 58, Accessories: 50 },
+  { dim: 'Price sensitivity', Beauty: 48, Apparel: 78, Accessories: 72 },
+  { dim: 'Brand pull', Beauty: 82, Apparel: 64, Accessories: 54 },
+];
+
+
+export default function CategoryRadar() {
+  const c = useChartColors();
+  return (
+    <ResponsiveContainer width="100%" height={320}>
+      <RadarChart data={data} outerRadius="72%">
+        <PolarGrid stroke={c.border} />
+        <PolarAngleAxis dataKey="dim" tick={{ fontSize: 11, fill: c.muted }} />
+        <PolarRadiusAxis angle={60} tick={{ fontSize: 10, fill: c.muted }} stroke={c.border} />
+        <Tooltip contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Radar name="Beauty" dataKey="Beauty" stroke={c.c1} fill={c.c1} fillOpacity={0.25} />
+        <Radar name="Apparel" dataKey="Apparel" stroke={c.c2} fill={c.c2} fillOpacity={0.15} />
+        <Radar name="Accessories" dataKey="Accessories" stroke={c.c3} fill={c.c3} fillOpacity={0.15} />
+        <Legend wrapperStyle={{ fontSize: 12 }} iconType="circle" />
+      </RadarChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+
+
+src/components/portfolio/charts/ChartFrame.jsx 
+import React from 'react';
+import { Maximize2, Download } from 'lucide-react';
+
+
+export default function ChartFrame({ title, fig, interpretation, annotation, children, span }) {
+  return (
+    <figure className={`group bg-card border border-border rounded-lg p-5 md:p-6 flex flex-col ${span === 2 ? 'lg:col-span-2' : ''}`}>
+      <header className="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-1.5">{fig}</div>
+          <h4 className="font-serif text-[17px] md:text-lg leading-snug">{title}</h4>
+        </div>
+        <div className="flex items-center gap-1 opacity-40 group-hover:opacity-80 transition-opacity shrink-0">
+          <button aria-label="Expand" className="h-7 w-7 rounded hover:bg-secondary flex items-center justify-center">
+            <Maximize2 className="h-3.5 w-3.5" />
+          </button>
+          <button aria-label="Download" className="h-7 w-7 rounded hover:bg-secondary flex items-center justify-center">
+            <Download className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </header>
+
+
+      <div className="flex-1 min-h-[260px] w-full">{children}</div>
+
+
+      <figcaption className="mt-5 pt-4 border-t border-border space-y-1.5">
+        <p className="text-sm text-foreground/80 leading-relaxed">{interpretation}</p>
+        {annotation && <p className="text-xs text-accent italic">— {annotation}</p>}
+      </figcaption>
+    </figure>
+  );
+}
+
+
+src/components/portfolio/charts/DiscountTierPerformance.jsx 
+import React from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const data = [
+  { bucket: '0–20%', Budget: 22, Mid: 28, Premium: 18 },
+  { bucket: '20–40%', Budget: 48, Mid: 42, Premium: 32 },
+  { bucket: '40–60%', Budget: 71, Mid: 46, Premium: 38 },
+  { bucket: '60–80%', Budget: 58, Mid: 38, Premium: 28 },
+  { bucket: '80%+', Budget: 34, Mid: 22, Premium: 18 },
+];
+
+
+export default function DiscountTierPerformance() {
+  const c = useChartColors();
+  return (
+    <ResponsiveContainer width="100%" height={260}>
+      <BarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+        <CartesianGrid stroke={c.border} strokeDasharray="3 3" vertical={false} />
+        <XAxis dataKey="bucket" stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <YAxis stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <Tooltip cursor={{ fill: c.c1a }} contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Legend wrapperStyle={{ fontSize: 12 }} iconType="circle" />
+        <Bar dataKey="Budget" fill={c.c1} radius={[3, 3, 0, 0]} />
+        <Bar dataKey="Mid" fill={c.c3} radius={[3, 3, 0, 0]} />
+        <Bar dataKey="Premium" fill={c.c2} radius={[3, 3, 0, 0]} />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+
+
+
+
+
+
+src/components/portfolio/charts/EngagementByCategory.jsx 
+import React from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const data = [
+  { cat: 'Apparel', low: 32, mid: 44, high: 26 },
+  { cat: 'Footwear', low: 24, mid: 38, high: 28 },
+  { cat: 'Accessories', low: 18, mid: 34, high: 30 },
+  { cat: 'Beauty', low: 46, mid: 22, high: 10 },
+  { cat: 'Wellness', low: 38, mid: 18, high: 8 },
+  { cat: 'Home', low: 20, mid: 26, high: 18 },
+];
+
+
+export default function EngagementByCategory() {
+  const c = useChartColors();
+  return (
+    <ResponsiveContainer width="100%" height={280}>
+      <BarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+        <CartesianGrid stroke={c.border} strokeDasharray="3 3" vertical={false} />
+        <XAxis dataKey="cat" stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <YAxis stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <Tooltip contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Legend wrapperStyle={{ fontSize: 12 }} iconType="circle" />
+        <Bar dataKey="low" name="Low discount" stackId="a" fill={c.c2} />
+        <Bar dataKey="mid" name="Mid discount" stackId="a" fill={c.c1} />
+        <Bar dataKey="high" name="High discount" stackId="a" fill={c.c4} radius={[3, 3, 0, 0]} />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+src/components/portfolio/charts/EngagementByDiscount.jsx 
+
+
+import React from 'react';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const data = [
+  { d: '10%', Budget: 28, Mid: 24, Premium: 18 },
+  { d: '25%', Budget: 48, Mid: 34, Premium: 26 },
+  { d: '40%', Budget: 66, Mid: 42, Premium: 34 },
+  { d: '55%', Budget: 74, Mid: 44, Premium: 38 },
+  { d: '70%', Budget: 62, Mid: 38, Premium: 32 },
+  { d: '85%', Budget: 44, Mid: 28, Premium: 22 },
+];
+
+
+export default function EngagementByDiscount() {
+  const c = useChartColors();
+  return (
+    <ResponsiveContainer width="100%" height={260}>
+      <LineChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+        <CartesianGrid stroke={c.border} strokeDasharray="3 3" vertical={false} />
+        <XAxis dataKey="d" stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <YAxis stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <Tooltip contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Legend wrapperStyle={{ fontSize: 12 }} iconType="circle" />
+        <Line type="monotone" dataKey="Budget" stroke={c.c1} strokeWidth={2} dot={{ r: 3, fill: c.c1 }} />
+        <Line type="monotone" dataKey="Mid" stroke={c.c3} strokeWidth={2} dot={{ r: 3, fill: c.c3 }} />
+        <Line type="monotone" dataKey="Premium" stroke={c.c2} strokeWidth={2} dot={{ r: 3, fill: c.c2 }} />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+
+
+src/components/portfolio/charts/PriceRatingScatter.jsx 
+import React from 'react';
+import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ZAxis, ResponsiveContainer } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const gen = (n, pMin, pMax, rBias) =>
+  Array.from({ length: n }, (_, i) => {
+    const price = pMin + ((i / n) * (pMax - pMin));
+    const rating = Math.max(2.2, Math.min(4.9, rBias + (((i * 7 + 3) % 11) / 11 - 0.5) * 1.2));
+    return { price: Math.round(price), rating: +rating.toFixed(2) };
+  });
+
+
+const budget = gen(30, 200, 1200, 4.1);
+const mid = gen(30, 1200, 3500, 3.9);
+const premium = gen(20, 3500, 9000, 3.8);
+
+
+export default function PriceRatingScatter() {
+  const c = useChartColors();
+  return (
+    <ResponsiveContainer width="100%" height={280}>
+      <ScatterChart margin={{ top: 8, right: 8, left: -10, bottom: 0 }}>
+        <CartesianGrid stroke={c.border} strokeDasharray="3 3" />
+        <XAxis type="number" dataKey="price" name="Price" unit="₹" stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} />
+        <YAxis type="number" dataKey="rating" name="Rating" domain={[2, 5]} stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} />
+        <ZAxis range={[40, 40]} />
+        <Tooltip contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Scatter name="Budget" data={budget} fill={c.c1} fillOpacity={0.7} />
+        <Scatter name="Mid" data={mid} fill={c.c3} fillOpacity={0.7} />
+        <Scatter name="Premium" data={premium} fill={c.c2} fillOpacity={0.7} />
+      </ScatterChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+
+
+src/components/portfolio/charts/SegmentHeatmap.jsx 
+import React from 'react';
+
+
+const rows = ['Budget', 'Mid', 'Premium'];
+const cols = ['0–20%', '20–40%', '40–60%', '60–80%', '80%+'];
+const matrix = [
+  [0.35, 0.62, 0.88, 0.74, 0.48],
+  [0.28, 0.44, 0.52, 0.46, 0.30],
+  [0.18, 0.32, 0.42, 0.34, 0.22],
+];
+
+
+export default function SegmentHeatmap() {
+  return (
+    <div className="flex flex-col h-full">
+      <div className="overflow-x-auto hide-scrollbar">
+        <div className="min-w-[340px]">
+          <div className="grid" style={{ gridTemplateColumns: `72px repeat(${cols.length}, 1fr)` }}>
+            <div />
+            {cols.map(col => (
+              <div key={col} className="text-[10px] text-muted-foreground text-center pb-2 font-mono">{col}</div>
+            ))}
+            {rows.map((row, ri) => (
+              <React.Fragment key={row}>
+                <div className="text-[11px] text-muted-foreground flex items-center font-mono pr-2">{row}</div>
+                {matrix[ri].map((v, ci) => (
+                  <div
+                    key={ci}
+                    className="aspect-square m-0.5 rounded flex items-center justify-center text-[11px] font-mono"
+                    style={{
+                      background: `hsl(var(--chart-1) / ${0.08 + v * 0.82})`,
+                      color: v > 0.6 ? 'hsl(var(--accent-foreground))' : 'hsl(var(--foreground))',
+                    }}
+                  >
+                    {(v * 100).toFixed(0)}
+                  </div>
+                ))}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="mt-4 flex items-center gap-3 text-[11px] text-muted-foreground">
+        <span>Low</span>
+        <div className="flex-1 h-2 rounded" style={{ background: 'linear-gradient(to right, hsl(var(--chart-1) / 0.08), hsl(var(--chart-1) / 0.9))' }} />
+        <span>High responsiveness</span>
+      </div>
+    </div>
+  );
+}
+
+
+src/components/portfolio/charts/TopBrandsDonut.jsx 
+import React from 'react';
+import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const data = [
+  { name: 'Top 10 brands', value: 62 },
+  { name: 'Brands 11–50', value: 24 },
+  { name: 'Long tail', value: 14 },
+];
+
+
+export default function TopBrandsDonut() {
+  const c = useChartColors();
+  const colors = [c.c1, c.c3, c.c2];
+  return (
+    <ResponsiveContainer width="100%" height={260}>
+      <PieChart>
+        <Tooltip contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Legend wrapperStyle={{ fontSize: 12 }} iconType="circle" />
+        <Pie data={data} innerRadius={55} outerRadius={90} paddingAngle={2} dataKey="value" stroke="hsl(var(--background))" strokeWidth={2}>
+          {data.map((_, i) => <Cell key={i} fill={colors[i]} />)}
+        </Pie>
+      </PieChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+src/components/portfolio/charts/TopBrandsHorizontal.jsx 
+import React from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import useChartColors from './useChartColors';
+
+
+const data = [
+  { brand: 'Anouk', e: 20 }, { brand: 'Global Desi', e: 22 }, { brand: 'Sangria', e: 25 },
+  { brand: 'Van Heusen', e: 28 }, { brand: 'Allen Solly', e: 31 }, { brand: 'Adidas', e: 34 },
+  { brand: 'Max', e: 37 }, { brand: 'FabIndia', e: 40 }, { brand: 'ONLY', e: 43 },
+  { brand: 'Vero Moda', e: 46 }, { brand: 'Levis', e: 50 }, { brand: 'Libas', e: 54 },
+  { brand: 'W', e: 58 }, { brand: 'Biba', e: 62 }, { brand: 'Puma', e: 68 },
+  { brand: 'Nike', e: 72 }, { brand: 'H&M', e: 78 }, { brand: 'Mango', e: 82 },
+  { brand: 'HRX', e: 89 }, { brand: 'Roadster', e: 98 },
+];
+
+
+export default function TopBrandsHorizontal() {
+  const c = useChartColors();
+  return (
+    <ResponsiveContainer width="100%" height={460}>
+      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 0 }}>
+        <CartesianGrid stroke={c.border} strokeDasharray="3 3" horizontal={false} />
+        <XAxis type="number" stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
+        <YAxis type="category" dataKey="brand" stroke={c.muted} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={85} />
+        <Tooltip contentStyle={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 6, fontSize: 12 }} />
+        <Bar dataKey="e" name="Engagement index" fill={c.c1} radius={[0, 3, 3, 0]} />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+
+src/components/portfolio/charts/useChartColors.jsx 
+import { useEffect, useState } from 'react';
+
+
+const read = () => {
+  if (typeof window === 'undefined') return {};
+  const s = getComputedStyle(document.documentElement);
+  const h = (n) => `hsl(${s.getPropertyValue(n).trim()})`;
+  const ha = (n, a) => `hsl(${s.getPropertyValue(n).trim()} / ${a})`;
+  return {
+    c1: h('--chart-1'), c2: h('--chart-2'), c3: h('--chart-3'),
+    c4: h('--chart-4'), c5: h('--chart-5'),
+    fg: h('--foreground'), muted: h('--muted-foreground'),
+    border: h('--border'), card: h('--card'),
+    c1a: ha('--chart-1', 0.15),
+  };
+};
+
+
+export default function useChartColors() {
+  const [c, setC] = useState(read);
+  useEffect(() => {
+    const t = setTimeout(() => setC(read()), 50);
+    return () => clearTimeout(t);
+  }, []);
+  // re-read on dark/light toggle
+  useEffect(() => {
+    const obs = new MutationObserver(() => setC(read()));
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => obs.disconnect();
+  }, []);
+  return c;
+}

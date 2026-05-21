@@ -1,0 +1,107 @@
+﻿import React from 'react';
+import { Mail, Linkedin, Download, Phone, MessageCircle } from 'lucide-react';
+
+
+export default function Contact() {
+  return (
+    <section id="contact" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-5">
+              <span className="h-px w-8 bg-accent inline-block" />
+              Contact
+            </div>
+            <h2 className="font-serif text-3xl md:text-[44px] leading-[1.06] tracking-tight mb-6">
+              Open to the right opportunity.
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              I am available for senior UX research roles, embedded research partnerships,
+              and advisory engagements in retail, e-commerce, and digital product contexts.
+            </p>
+          </div>
+
+
+          <div className="lg:col-span-7">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <a
+                href="mailto:kshah8599@gmail.com"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Mail className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">Email</div>
+                  <div className="text-sm font-medium">kshah8599@gmail.com</div>
+                </div>
+              </a>
+
+
+              <a
+                href="https://www.linkedin.com/in/khyati-shah-research-analyst/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Linkedin className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">LinkedIn</div>
+                  <div className="text-sm font-medium">khyati-shah-research-analyst</div>
+                </div>
+              </a>
+
+
+              <a
+                href="tel:+16478695346"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Phone className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">Phone</div>
+                  <div className="text-sm font-medium">+1 (647) 869-5346</div>
+                </div>
+              </a>
+
+
+              <a
+                href="https://wa.me/16478695346"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <MessageCircle className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">WhatsApp</div>
+                  <div className="text-sm font-medium">+1 (647) 869-5346</div>
+                </div>
+              </a>
+
+
+              <a
+                href="https://media.base44.com/files/public/69e1dcaf901a409e0d032204/278303401_KhyatiShah_Researchanalyst.docx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-6 border border-border rounded-lg bg-card hover:border-foreground/30 transition-colors"
+              >
+                <div className="h-10 w-10 rounded-md bg-secondary flex items-center justify-center shrink-0">
+                  <Download className="h-5 w-5" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">Resume</div>
+                  <div className="text-sm font-medium">Download PDF</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

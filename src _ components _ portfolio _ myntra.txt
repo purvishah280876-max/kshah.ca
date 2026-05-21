@@ -1,0 +1,436 @@
+﻿src/components/portfolio/myntra/CaseNav.jsx 
+import React, { useEffect, useState } from 'react';
+import { cn } from '@/lib/utils';
+
+
+const ITEMS = [
+  { id: 'myntra-overview', label: '01 Overview' },
+  { id: 'myntra-question', label: '02 Question' },
+  { id: 'myntra-objectives', label: '03 Objectives' },
+  { id: 'myntra-method', label: '04 Methodology' },
+  { id: 'myntra-findings', label: '05 Findings' },
+  { id: 'myntra-visuals', label: '06 Visuals' },
+  { id: 'myntra-recs', label: '07 Recommendations' },
+  { id: 'myntra-outcomes', label: '08 Outcomes' },
+];
+
+
+export default function CaseNav() {
+  const [active, setActive] = useState(ITEMS[0].id);
+
+
+  useEffect(() => {
+    const onScroll = () => {
+      const best = ITEMS.map(i => {
+        const el = document.getElementById(i.id);
+        if (!el) return { id: i.id, top: Infinity };
+        return { id: i.id, top: Math.abs(el.getBoundingClientRect().top - 150) };
+      }).sort((a, b) => a.top - b.top);
+      setActive(best[0].id);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+
+  return (
+    <nav className="sticky top-20 hidden lg:block self-start">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">On this case</div>
+      <ul className="space-y-0.5 border-l border-border">
+        {ITEMS.map(i => (
+          <li key={i.id}>
+            <button
+              onClick={() => document.getElementById(i.id)?.scrollIntoView({ behavior: 'smooth' })}
+              className={cn(
+                'block w-full text-left pl-4 py-1.5 text-sm border-l-2 -ml-px transition-colors',
+                active === i.id ? 'border-accent text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+              )}
+            >
+              {i.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+
+src/components/portfolio/myntra/CaseOverview.jsx 
+import React from 'react';
+
+
+const META = [
+  { k: 'Project', v: 'Pricing, Discounts, and Brand Power on Myntra' },
+  { k: 'Role', v: 'UX Researcher' },
+  { k: 'Tools', v: 'Excel · Pivot Tables · Data Analysis · Segmentation · Insight Synthesis' },
+  { k: 'Data source', v: 'Myntra Products Dataset (Kaggle)' },
+];
+
+
+export default function CaseOverview() {
+  return (
+    <section id="myntra-overview" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">01 — Project overview</div>
+      <h3 className="font-serif text-3xl md:text-4xl leading-[1.1] tracking-tight mb-6">
+        Pricing, Discounts, and Brand Power on Myntra
+      </h3>
+      <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
+        A behavioral analysis of pricing, discounting, category dynamics, and brand concentration
+        on a leading e-commerce platform. Product ratings served as a directional proxy for
+        engagement and demand across consumer segments.
+      </p>
+      <div className="mt-8 grid sm:grid-cols-2 gap-px bg-border rounded-lg overflow-hidden border border-border">
+        {META.map((m, i) => (
+          <div key={i} className="bg-card p-5">
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-1.5">{m.k}</div>
+            <div className="text-sm text-foreground">{m.v}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/myntra/FindingCard.jsx 
+
+
+import React, { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+
+export default function FindingCard({ n, title, summary, implication }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border border-border rounded-lg bg-card overflow-hidden">
+      <button onClick={() => setOpen(v => !v)} className="w-full text-left p-6 md:p-7">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-xs text-accent">{n}</span>
+              <span className="h-px w-6 bg-accent/40 inline-block" />
+            </div>
+            <div className="font-serif text-xl md:text-[22px] leading-snug mb-3">{title}</div>
+            <p className="text-sm md:text-[15px] text-muted-foreground leading-relaxed">{summary}</p>
+          </div>
+          <ChevronDown className={cn('h-4 w-4 text-muted-foreground mt-1 shrink-0 transition-transform duration-200', open && 'rotate-180')} />
+        </div>
+        {open && (
+          <div className="pt-5 mt-5 border-t border-border">
+            <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-2">Strategic implication</div>
+            <p className="text-sm leading-relaxed text-foreground/90">{implication}</p>
+          </div>
+        )}
+      </button>
+    </div>
+  );
+}
+
+
+
+
+src/components/portfolio/myntra/KeyFindings.jsx 
+import React from 'react';
+import FindingCard from './FindingCard';
+
+
+const FINDINGS = [
+  {
+    n: '01', title: 'Value drives engagement',
+    summary: 'Budget products generate a disproportionate share of engagement relative to catalogue share, indicating that value-conscious shopping is the dominant behavioral pattern on the platform.',
+    implication: 'Merchandising and surface real estate should reflect where demand actually sits, not where margin assumptions place it.',
+  },
+  {
+    n: '02', title: 'Discounts have an optimal range',
+    summary: 'Higher discounts do not always perform better. Extremely steep markdowns appear to reduce trust or perceived value, suggesting a limit to discount effectiveness.',
+    implication: 'Discount logic should be capped and tested — deeper is not safer, and excessive markdowns can signal risk to shoppers.',
+  },
+  {
+    n: '03', title: 'Mid-tier shoppers need confidence, not just offers',
+    summary: 'In the mid-price segment, discounts alone do not meaningfully shift engagement. Decision support, trust signals, and comparison cues are likely more influential.',
+    implication: 'The mid tier is unlocked by reducing decision risk — reviews, comparisons, and credible proof — not by heavier promotions.',
+  },
+  {
+    n: '04', title: 'Categories behave differently',
+    summary: 'Beauty and wellness reflect more habitual purchase behavior, while fashion and accessories show stronger response to promotional triggers and impulse dynamics.',
+    implication: 'Promotional mechanics and replenishment logic should be tuned per category, not applied uniformly across the catalogue.',
+  },
+  {
+    n: '05', title: 'Engagement is concentrated among a few brands',
+    summary: 'A small group of brands captures a disproportionately high share of ratings, pointing to strong visibility and trust loops that advantage already dominant players.',
+    implication: 'Discovery mechanics need deliberate work if the platform wants to de-risk dependency on a narrow brand set.',
+  },
+  {
+    n: '06', title: 'Myntra is more than a fashion platform',
+    summary: 'The engagement mix suggests beauty and personal care play a major role in the platform ecosystem, creating an opportunity for broader lifestyle positioning.',
+    implication: 'Platform narrative and discovery surfaces can elevate beauty from a category to a strategic pillar, aligning with where engagement already lives.',
+  },
+];
+
+
+export default function KeyFindings() {
+  return (
+    <section id="myntra-findings" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">05 — Key findings</div>
+      <h3 className="font-serif text-2xl md:text-3xl tracking-tight mb-2">Six insights, each with a strategic implication.</h3>
+      <p className="text-sm text-muted-foreground mb-8">Tap a card to reveal the implication.</p>
+      <div className="grid md:grid-cols-2 gap-4">
+        {FINDINGS.map(f => <FindingCard key={f.n} {...f} />)}
+      </div>
+    </section>
+  );
+}
+
+
+
+
+src/components/portfolio/myntra/Methodology.jsx 
+import React from 'react';
+
+
+const STEPS = [
+  { t: 'Data cleaning and preparation', d: 'Standardized fields, resolved duplicates, and defined the working dataset scope.' },
+  { t: 'Feature engineering', d: 'Constructed price tiers, discount buckets, and category rollups for segment analysis.' },
+  { t: 'Pivot-table analysis', d: 'Cross-tabulated engagement against price, discount, brand, and category to surface patterns.' },
+  { t: 'Segment-level analysis', d: 'Compared behavioral responses across budget, mid, and premium customers to expose divergence.' },
+  { t: 'Insight generation', d: 'Distilled findings into decision-ready narratives tied to commercial and platform implications.' },
+];
+
+
+export default function Methodology() {
+  return (
+    <section id="myntra-method" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">04 — Methodology</div>
+      <h3 className="font-serif text-2xl md:text-3xl tracking-tight mb-8">A five-step analytical workflow.</h3>
+      <ol className="relative">
+        <div className="absolute left-[14px] top-4 bottom-4 w-px bg-border" aria-hidden />
+        {STEPS.map((s, i) => (
+          <li key={i} className="relative pl-12 pb-8 last:pb-0">
+            <div className="absolute left-0 top-0 h-7 w-7 rounded-full bg-card border border-border flex items-center justify-center text-xs font-mono text-accent">
+              {i + 1}
+            </div>
+            <div className="font-serif text-lg md:text-xl mb-1.5">{s.t}</div>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+
+src/components/portfolio/myntra/Objectives.jsx 
+import React from 'react';
+
+
+const OBJECTIVES = [
+  { n: '01', t: 'Pricing and engagement analysis', d: 'Understand how price tiers translate into differences in customer engagement signals.' },
+  { n: '02', t: 'Discount effectiveness', d: 'Identify where discount depth begins to lose marginal impact on demand.' },
+  { n: '03', t: 'Consumer behavior and segmentation', d: 'Separate shopping behavior across budget, mid, and premium customers.' },
+  { n: '04', t: 'Brand dynamics and market concentration', d: 'Quantify how engagement is distributed across brands and uncover visibility advantages.' },
+  { n: '05', t: 'Predictive insights and strategic recommendations', d: 'Translate behavioral patterns into commercial direction and testable hypotheses.' },
+];
+
+
+export default function Objectives() {
+  return (
+    <section id="myntra-objectives" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">03 — Objectives</div>
+      <h3 className="font-serif text-2xl md:text-3xl tracking-tight mb-8">Five goals shaped the study.</h3>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {OBJECTIVES.map(o => (
+          <div key={o.n} className="p-6 border border-border rounded-lg bg-card">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="font-mono text-xs text-accent">{o.n}</span>
+              <span className="h-px flex-1 bg-border" />
+            </div>
+            <div className="font-serif text-lg mb-2">{o.t}</div>
+            <p className="text-sm text-muted-foreground leading-relaxed">{o.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/myntra/Outcomes.jsx 
+import React from 'react';
+
+
+export default function Outcomes() {
+  return (
+    <section id="myntra-outcomes" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">08 — Outcomes and reflection</div>
+      <h3 className="font-serif text-2xl md:text-3xl tracking-tight mb-6">From data to direction.</h3>
+      <div className="grid lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 space-y-5 text-base md:text-lg text-muted-foreground leading-relaxed">
+          <p>
+            This study demonstrates what research can do when it sits at the intersection of
+            behavioral evidence and commercial strategy. The Myntra dataset was not a research
+            commission — it was a self-directed exercise in applying UX research skills to
+            real product and platform questions.
+          </p>
+          <p>
+            The findings connect observable behavioral patterns — engagement concentration,
+            discount-curve inflection, category archetypes — to platform decisions that a
+            product, merchandising, or strategy team could act on. That translation is the work.
+          </p>
+          <p>
+            The reflection here is not about confidence. It is about the value of treating
+            behavioral evidence as a strategic input — not a post-hoc validation. When research
+            is positioned upstream, it shapes the question rather than confirming the answer.
+          </p>
+        </div>
+        <div className="lg:col-span-4 space-y-3">
+          {[
+            { k: 'Behavioral patterns identified', v: '6 core insights' },
+            { k: 'Strategic recommendations', v: '6 decision inputs' },
+            { k: 'Charts produced', v: '10 visual outputs' },
+            { k: 'Segments analyzed', v: 'Budget · Mid · Premium' },
+          ].map((m, i) => (
+            <div key={i} className="border border-border rounded-lg p-4 bg-card">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">{m.k}</div>
+              <div className="font-serif text-lg">{m.v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/myntra/Recommendations.jsx 
+import React from 'react';
+
+
+const RECS = [
+  { t: 'Strengthen value-led merchandising', d: 'Elevate budget-tier discovery in high-engagement segments where customer demand is already concentrated.' },
+  { t: 'Avoid overusing extreme discounting', d: 'Cap promotional depth where marginal return turns negative and protect perceived value.' },
+  { t: 'Improve trust and comparison support for mid-tier', d: 'Invest in decision confidence — reviews, comparisons, and credibility cues over heavier promotions.' },
+  { t: 'Tailor promotional mechanics by category', d: 'Differentiate between habitual categories (beauty, wellness) and impulse-led categories (fashion, accessories).' },
+  { t: 'Reduce brand concentration risk', d: 'Engineer discoverability for emerging and mid-tier brands to diversify the engagement base.' },
+  { t: 'Reposition beauty as a strategic pillar', d: 'Align platform narrative and surfaces with where engagement already lives — not only where heritage positioning sits.' },
+];
+
+
+export default function Recommendations() {
+  return (
+    <section id="myntra-recs" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">07 — Strategic recommendations</div>
+      <h3 className="font-serif text-2xl md:text-3xl tracking-tight mb-8">Six decisions this evidence supports.</h3>
+      <div className="grid md:grid-cols-2 gap-4">
+        {RECS.map((r, i) => (
+          <div key={i} className="p-6 border border-border rounded-lg bg-card flex gap-5">
+            <div className="font-mono text-xs text-accent shrink-0 pt-0.5">{String(i + 1).padStart(2, '0')}</div>
+            <div>
+              <div className="font-serif text-lg mb-2">{r.t}</div>
+              <p className="text-sm text-muted-foreground leading-relaxed">{r.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+src/components/portfolio/myntra/ResearchQuestion.jsx 
+import React from 'react';
+
+
+export default function ResearchQuestion() {
+  return (
+    <section id="myntra-question" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">02 — Research question</div>
+      <blockquote className="border-l-2 border-accent pl-6 py-1">
+        <p className="font-serif text-2xl md:text-[30px] leading-[1.3] tracking-tight italic">
+          How do pricing, discount strategies, and brand positioning influence user engagement,
+          demand patterns, and consumer segment behavior on Myntra?
+        </p>
+      </blockquote>
+    </section>
+  );
+}
+
+
+src/components/portfolio/myntra/ResearchVisuals.jsx 
+import React from 'react';
+import ChartFrame from '../charts/ChartFrame';
+import CatalogueVsEngagement from '../charts/CatalogueVsEngagement';
+import DiscountTierPerformance from '../charts/DiscountTierPerformance';
+import EngagementByDiscount from '../charts/EngagementByDiscount';
+import EngagementByCategory from '../charts/EngagementByCategory';
+import PriceRatingScatter from '../charts/PriceRatingScatter';
+import BrandTreemap from '../charts/BrandTreemap';
+import TopBrandsDonut from '../charts/TopBrandsDonut';
+import SegmentHeatmap from '../charts/SegmentHeatmap';
+import TopBrandsHorizontal from '../charts/TopBrandsHorizontal';
+import CategoryRadar from '../charts/CategoryRadar';
+
+
+export default function ResearchVisuals() {
+  return (
+    <section id="myntra-visuals" className="scroll-mt-24">
+      <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-4">06 — Research visuals</div>
+      <h3 className="font-serif text-2xl md:text-3xl tracking-tight mb-3">Evidence visualized.</h3>
+      <p className="text-base text-muted-foreground mb-10 max-w-2xl">
+        Ten charts supporting the findings — each annotated with a one-line interpretation.
+      </p>
+      <div className="grid lg:grid-cols-2 gap-5">
+        <ChartFrame fig="fig. 01 — Bar chart" title="Catalogue share vs engagement share by price tier"
+          interpretation="Budget products capture more engagement than their catalogue share would predict. Premium underperforms on engagement density."
+          annotation="Budget engagement outpaces catalogue by ~18 points.">
+          <CatalogueVsEngagement />
+        </ChartFrame>
+        <ChartFrame fig="fig. 02 — Grouped bar" title="Discount tier performance across price segments"
+          interpretation="Engagement peaks in the 40–60% discount band for budget, but flattens or reverses at deeper cuts."
+          annotation="Deeper discounts do not equal better outcomes.">
+          <DiscountTierPerformance />
+        </ChartFrame>
+        <ChartFrame fig="fig. 03 — Line chart" title="Engagement trend by discount depth across price tiers"
+          interpretation="A clear inverted-U curve confirms that discount effectiveness has an optimal range, not a linear relationship."
+          annotation="Plateau then decline after ~60% discount.">
+          <EngagementByDiscount />
+        </ChartFrame>
+        <ChartFrame fig="fig. 04 — Stacked bar" title="Engagement by product category and discount tier"
+          interpretation="Beauty and wellness lean toward low-discount engagement — habitual demand. Apparel and accessories respond more to promotions."
+          annotation="Category behavior is not uniform.">
+          <EngagementByCategory />
+        </ChartFrame>
+        <ChartFrame fig="fig. 05 — Scatter plot" title="Price vs ratings across price tiers"
+          interpretation="Ratings distribute widely across the price range. Price alone does not explain engagement — segment behavior does."
+          annotation="Low correlation between price and rating quality.">
+          <PriceRatingScatter />
+        </ChartFrame>
+        <ChartFrame fig="fig. 06 — Treemap" title="Brand concentration and share of engagement"
+          interpretation="A small cluster of brands dominates the visible engagement area, while the long tail remains narrow."
+          annotation="Concentration risk is structural, not incidental.">
+          <BrandTreemap />
+        </ChartFrame>
+        <ChartFrame fig="fig. 07 — Donut" title="Share of top brands vs the long tail"
+          interpretation="The top 10 brands account for the majority of engagement, leaving limited surface for mid-tier and emerging brands.">
+          <TopBrandsDonut />
+        </ChartFrame>
+        <ChartFrame fig="fig. 08 — Heatmap" title="Consumer segment responsiveness by price tier and discount level"
+          interpretation="Budget shoppers respond most strongly in the 40–60% band. Premium responsiveness remains muted across all discount depths."
+          annotation="The sweet spot sits in the middle, not the extremes.">
+          <SegmentHeatmap />
+        </ChartFrame>
+        <ChartFrame fig="fig. 09 — Horizontal bar" title="Top 20 brands by engagement" span={2}
+          interpretation="Engagement drops sharply after the top cohort, illustrating the visibility and trust advantage of dominant brands.">
+          <TopBrandsHorizontal />
+        </ChartFrame>
+        <ChartFrame fig="fig. 10 — Radar" title="Category behavior profile: habit, impulse, and confidence" span={2}
+          interpretation="Beauty indexes high on habit and brand pull. Apparel and accessories skew toward impulse and price sensitivity."
+          annotation="Category archetypes inform promotional mechanics.">
+          <CategoryRadar />
+        </ChartFrame>
+      </div>
+    </section>
+  );
+}

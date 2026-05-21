@@ -1,0 +1,63 @@
+﻿import React from 'react';
+import SectionHeader from './SectionHeader';
+import ProjectCard from './ProjectCard';
+
+
+const PROJECTS = [
+  {
+    title: 'Pricing, Discounts & Brand Power on Myntra',
+    domain: 'E-commerce · Fashion',
+    role: 'UX Researcher',
+    duration: '6 weeks',
+    impact: 'Strategic positioning insight',
+    page: '/project/myntra',
+    featured: true,
+  },
+  {
+    title: 'Impact of Generative AI on Education & Cognition',
+    domain: 'Education · GenAI',
+    role: 'UX Researcher',
+    duration: '8 weeks',
+    impact: 'Policy & integration recommendations',
+    page: '/project/education',
+    featured: false,
+  },
+  {
+    title: 'Redesigning MPL to Retain 90M+ Gamers',
+    domain: 'Gaming · Mobile',
+    role: 'UX Researcher',
+    duration: '12 weeks',
+    impact: 'Churn ↓ · Revenue ↑ Millions/month',
+    page: '/project/gaming',
+    featured: false,
+  },
+  {
+    title: 'Sustainable Consumption Behavior Study',
+    domain: 'Sustainability · Consumer',
+    role: 'UX Researcher',
+    duration: '10 weeks',
+    impact: 'Behavior change framework',
+    page: '/project/sustainability',
+    featured: false,
+    comingSoon: false,
+  },
+];
+
+
+export default function FeaturedProjects() {
+  return (
+    <section id="projects" className="py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10">
+        <SectionHeader
+          kicker="Selected work"
+          title="Featured projects"
+          intro="Research studies spanning e-commerce, education, gaming, and sustainability."
+        />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {PROJECTS.map((p, i) => (
+            <ProjectCard key={i} index={i + 1} {...p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );

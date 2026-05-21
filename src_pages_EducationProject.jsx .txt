@@ -1,0 +1,28 @@
+﻿src/pages/EducationProject.jsx 
+import React, { useEffect } from 'react';
+import { ThemeProvider } from '@/lib/theme';
+import Nav from '@/components/portfolio/Nav';
+import EducationCaseStudy from '@/components/portfolio/EducationCaseStudy';
+import Footer from '@/components/portfolio/Footer';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+
+
+export default function EducationProject() {
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+  return (
+    <ThemeProvider>
+      <div className="min-h-screen bg-background text-foreground">
+        <Nav />
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 pt-24 pb-4">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Portfolio
+          </Link>
+        </div>
+        <EducationCaseStudy />
+        <Footer />
+      </div>
+    </ThemeProvider>
+  );
+}
